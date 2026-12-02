@@ -29,24 +29,47 @@ const upload = multer({
     cb(null, true);
   }
 }).single('attachment');
+const uploadMultiple = multer({
+  storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 3, fields: 8, parts: 14, fieldSize: 40 * 1024 },
+  fileFilter(_req, file, cb) {
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (!allowed[ext] || allowed[ext] !== file.mimetype) return cb(httpError(422, 'Attach JPG, PNG, or WebP images, each up to 5 MB.'));
+    cb(null, true);
+  }
+}).array('attachments', 3);
+
+
+function validateBuffer(file) {
+  const bytes = file.buffer;
+  const signatureMatches =
+    (file.mimetype === 'image/jpeg' && bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) ||
+    (file.mimetype === 'image/png' && bytes.length >= 8 && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) ||
+    (file.mimetype === 'image/webp' && bytes.length >= 12 && bytes.toString('ascii',0,4) === 'RIFF' && bytes.toString('ascii',8,12) === 'WEBP');
+  if (!signatureMatches) throw new Error('invalid file signature');
+}
+
+async function processImage(file, { avatar = false } = {}) {
+  validateBuffer(file);
+  const image = sharp(file.buffer, { limitInputPixels: 20000000, animated: false, failOn: 'warning' });
+  const meta = await image.metadata();
+  if (!['jpeg','png','webp'].includes(meta.format) || (meta.pages && meta.pages > 1)) throw new Error('invalid');
+  const expected = {jpeg:'image/jpeg',png:'image/webp',webp:'image/webp'}[meta.format];
+  if ({jpeg:'image/jpeg',png:'image/png',webp:'image/webp'}[meta.format] !== file.mimetype) throw new Error('mismatch');
+  const oriented = image.rotate();
+  if (avatar) {
+    oriented.resize(512, 512, { fit: 'cover', position: 'attention' });
+  } else {
+    oriented.resize(1920, 1920, { fit: 'inside', withoutEnlargement: true });
+  }
+  return oriented.webp({ quality: 85 }).toBuffer();
+}
+
+
 async function saveImage(file, { avatar = false } = {}) {
   if (!file) return { attachmentPath: null, attachmentMime: null };
   let buffer;
   try {
-    const bytes = file.buffer;
-    const signatureMatches =
-      (file.mimetype === 'image/jpeg' && bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) ||
-      (file.mimetype === 'image/png' && bytes.length >= 8 && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) ||
-      (file.mimetype === 'image/webp' && bytes.length >= 12 && bytes.toString('ascii',0,4) === 'RIFF' && bytes.toString('ascii',8,12) === 'WEBP');
-    if (!signatureMatches) throw new Error('invalid file signature');
-    const image = sharp(file.buffer, { limitInputPixels: 20000000, animated: false, failOn: 'warning' });
-    const meta = await image.metadata();
-    if (!['jpeg','png','webp'].includes(meta.format) || (meta.pages && meta.pages > 1)) throw new Error('invalid');
-    const expected = {jpeg:'image/jpeg',png:'image/png',webp:'image/webp'}[meta.format];
-    if (expected !== file.mimetype) throw new Error('mismatch');
-    const oriented = image.rotate();
-    if (avatar) oriented.resize(512, 512, { fit: 'cover', position: 'attention' });
-    buffer = await oriented.webp({ quality: 85 }).toBuffer();
+    buffer = await processImage(file, { avatar });
   } catch (_error) {
     throw httpError(422, 'This image could not be read. Choose a valid JPG, PNG, or WebP image.');
   }
@@ -106,4 +129,4 @@ async function sendImage(res, filename) {
     throw httpError(503, 'Image storage is temporarily unavailable. Please try again.');
   }
 }
-module.exports = { upload, saveImage, removeImage, sendImage, uploadDir };
+module.exports = { upload, saveImage, removeImage, sendImage, uploadDir, uploadMultiple, processImage };

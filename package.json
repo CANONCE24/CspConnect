@@ -27,7 +27,13 @@
     "db:migrate-login": "node scripts/migrate-login.js",
     "email:verify": "node scripts/verify-email.js",
     "db:migrate-affiliation": "node scripts/migrate-affiliation.js",
-    "db:migrate-support": "node scripts/migrate-support.js"
+    "db:migrate-support": "node scripts/migrate-support.js",
+    "db:migrate-transparency": "node scripts/migrate-transparency.js",
+    "check:deploy": "node scripts/check-deployment.js",
+    "db:migrate-uploads": "node scripts/migrate-upload-metadata.js",
+    "test:defense": "node scripts/defense-evidence.js",
+    "defense:inventory": "node scripts/defense-inventory.js",
+    "defense:report": "node scripts/defense-report.js"
   },
   "engines": {
     "node": ">=22"
@@ -59,7 +65,9 @@
   },
   "overrides": {
     "nodemon": {
-      "chokidar": "^4.0.3"
-    }
+      "chokidar": "^4.0.3",
+      "minimatch": "^11.0.10"
+    },
+    "ws": "^8.23.1"
   }
 }

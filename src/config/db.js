@@ -1,6 +1,7 @@
 'use strict';
 require('dotenv').config({ quiet: true });
 const mysql = require('mysql2/promise');
+const isProduction = process.env.NODE_ENV === 'production';
 const poolConfig = {
   host: process.env.DATABASE_HOST || process.env.DB_HOST || '127.0.0.1',
   port: Number(process.env.DATABASE_PORT || process.env.DB_PORT || 3306),
@@ -11,8 +12,9 @@ const poolConfig = {
   connectionLimit: 10, queueLimit: 50, charset: 'utf8mb4', timezone: 'Z',
   multipleStatements: false, supportBigNumbers: true, bigNumberStrings: false
 };
-if (process.env.NODE_ENV === 'production') {
-  poolConfig.ssl = { rejectUnauthorized: false };
+// Filess.io and most cloud MySQL providers require SSL connections.
+if (isProduction) {
+  poolConfig.ssl = { rejectUnauthorized: true, ...(process.env.DB_SSL_CA ? {ca:process.env.DB_SSL_CA.replace(/\\n/g,'\n')} : {}) };
 }
 const pool = mysql.createPool(poolConfig);
 // Driver parsing and database-generated timestamps both use UTC.

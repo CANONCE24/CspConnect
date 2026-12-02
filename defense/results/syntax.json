@@ -1,0 +1,11 @@
+{
+  "task": "syntax",
+  "command": "node scripts/check.js",
+  "started": "2026-12-02T00:14:31.467Z",
+  "finished": "2026-12-02T00:14:37.884Z",
+  "exitCode": 0,
+  "signal": null,
+  "counters": {},
+  "log": "syntax.txt",
+  "scope": "Local verification"
+}

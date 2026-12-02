@@ -4,7 +4,8 @@ function csrf(req, res, next) {
   if (!req.session.csrfToken) req.session.csrfToken = crypto.randomBytes(32).toString('hex');
   res.locals.csrfToken = req.session.csrfToken;
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
-  const queryToken = ['/feedback', '/account/profile'].includes(req.path) && req.is('multipart/form-data') ? req.query._csrf : undefined;
+  const uploadPath = ['/feedback', '/account/profile'].includes(req.path) || /^\/admin\/transparency(?:\/[1-9]\d{0,14}\/save)?$/.test(req.path);
+  const queryToken = uploadPath && req.is('multipart/form-data') ? req.query._csrf : undefined;
   const supplied = req.get('X-CSRF-Token') || req.body?._csrf || queryToken;
   const expected = req.session.csrfToken;
   if (typeof supplied !== 'string' || Buffer.byteLength(supplied) !== Buffer.byteLength(expected) ||

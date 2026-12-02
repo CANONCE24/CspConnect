@@ -1,0 +1,1 @@
+Production configuration and required database tables passed. Verify live OAuth, SMTP delivery, and Cloudinary uploads on the deployed URL.

@@ -1,0 +1,11 @@
+{
+  "task": "deployment",
+  "command": "node scripts/check-deployment.js --env=.env.deploy",
+  "started": "2026-12-02T00:18:04.460Z",
+  "finished": "2026-12-02T00:18:11.207Z",
+  "exitCode": 0,
+  "signal": null,
+  "counters": {},
+  "log": "deployment.txt",
+  "scope": "Read-only configured production database preflight"
+}

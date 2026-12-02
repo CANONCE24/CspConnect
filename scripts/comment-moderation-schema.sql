@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS comment_moderation (
   reviewed_by INT UNSIGNED NULL,
   reviewed_at DATETIME(3) NULL,
   KEY comment_review_state (state,comment_id),
-  FOREIGN KEY (comment_id) REFEzRENCES feedback_comments(id) ON DELETE CASCADE,
+  FOREIGN KEY (comment_id) REFERENCES feedback_comments(id) ON DELETE CASCADE,
   FOREIGN KEY (reviewed_by) REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

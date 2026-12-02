@@ -15,6 +15,9 @@ async function start() {
   await pool.query('SELECT id FROM support_tickets LIMIT 1');
   await pool.query('SELECT id FROM support_messages LIMIT 1');
   await pool.query('SELECT id FROM support_history LIMIT 1');
+  await pool.query('SELECT id FROM transparency_reports LIMIT 1');
+  await pool.query('SELECT id FROM transparency_evidence LIMIT 1');
+  await pool.query('SELECT id FROM transparency_revisions LIMIT 1');
   await pool.query('SELECT comment_id FROM comment_moderation LIMIT 1');
   await pool.query('SELECT id FROM comment_reports LIMIT 1');
   await pool.query('SELECT id FROM comment_moderation_history LIMIT 1');

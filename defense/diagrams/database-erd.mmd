@@ -1,0 +1,327 @@
+erDiagram
+  account_action_tokens {
+    char_64_ token_hash PK
+    int_10__unsigned user_id FK
+    enum__verify___reset__ purpose
+    datetime_3_ expires_at
+    datetime_3_ used_at
+    datetime_3_ created_at
+  }
+  categories {
+    int_10__unsigned id PK
+    varchar_100_ name
+    tinyint_1_ active
+    datetime created_at
+    datetime updated_at
+  }
+  comment_moderation {
+    int_10__unsigned comment_id PK
+    enum__Published___Pending___Approved___Removed__ state
+    longtext reasons_json
+    int_10__unsigned version
+    int_10__unsigned reviewed_by FK
+    datetime_3_ reviewed_at
+  }
+  comment_moderation_history {
+    int_10__unsigned id PK
+    int_10__unsigned comment_id FK
+    int_10__unsigned actor_id FK
+    enum__Submitted___Edited___Reported___Approved___Removed___Restored__ action
+    enum__Published___Pending___Approved___Removed__ state
+    int_10__unsigned version
+    varchar_500_ body_snapshot
+    longtext reasons_json
+    varchar_300_ note
+    varchar_100_ request_key
+    datetime_3_ created_at
+  }
+  comment_reports {
+    int_10__unsigned id PK
+    int_10__unsigned comment_id FK
+    int_10__unsigned reporter_id FK
+    enum__harassment___offensive___spam___inappropriate___other__ reason
+    varchar_300_ details
+    datetime_3_ created_at
+    datetime_3_ resolved_at
+    int_10__unsigned resolved_by FK
+  }
+  email_verifications {
+    varchar_254_ email PK
+    char_64_ challenge_id
+    char_64_ code_hash
+    varchar_200_ name
+    varchar_255_ password_hash
+    varchar_255_ expected_hash
+    int_10__unsigned user_id FK
+    datetime_3_ expires_at
+    tinyint_3__unsigned attempts
+    datetime_3_ sent_at
+    datetime_3_ consumed_at
+    datetime_3_ hour_started_at
+    tinyint_3__unsigned send_count
+  }
+  emergency_history {
+    bigint_20__unsigned id PK
+    char_36_ report_id FK
+    int_10__unsigned actor_id FK
+    varchar_40_ action
+    varchar_20_ previous_status
+    varchar_20_ status
+    datetime_3_ created_at
+  }
+  emergency_reports {
+    char_36_ id PK
+    int_10__unsigned reporter_id FK
+    char_36_ request_key
+    enum__Medical___Fire___Accident___Security_Threat___Other__ type
+    varchar_200_ location
+    text description
+    varchar_16_ contact_number
+    enum__Submitted___Acknowledged___Responding___Resolved__ status
+    int_10__unsigned acknowledged_by FK
+    datetime_3_ acknowledged_at
+    datetime_3_ resolved_at
+    datetime_3_ escalated_at
+    datetime_3_ created_at
+    datetime_3_ updated_at
+  }
+  emergency_settings {
+    tinyint_3__unsigned id PK
+    varchar_16_ guardhouse_number
+    tinyint_1_ number_verified
+    int_10__unsigned escalation_minutes
+    int_10__unsigned updated_by FK
+    datetime_3_ updated_at
+  }
+  emergency_settings_history {
+    bigint_20__unsigned id PK
+    int_10__unsigned actor_id FK
+    text settings_json
+    datetime_3_ created_at
+  }
+  feedback {
+    int_10__unsigned id PK
+    int_10__unsigned user_id FK
+    int_10__unsigned category_id FK
+    varchar_40_ reference
+    enum__Suggestion___Complaint___Concern___General_Feedback___Appreciation__ type
+    varchar_150_ title
+    text description
+    tinyint_1_ is_anonymous
+    varchar_255_ attachment_path
+    varchar_50_ attachment_mime
+    enum__Submitted___Under_Review___In_Progress___Resolved___Closed__ status
+    tinyint_1_ is_published
+    datetime published_at
+    datetime created_at
+    datetime updated_at
+    datetime_3_ resolved_at
+  }
+  feedback_comments {
+    int_10__unsigned id PK
+    int_10__unsigned feedback_id FK
+    int_10__unsigned user_id FK
+    varchar_500_ body
+    tinyint_1_ is_hidden
+    datetime created_at
+    datetime updated_at
+  }
+  feedback_email_attempts {
+    bigint_20__unsigned id PK
+    char_36_ notification_id FK
+    tinyint_3__unsigned attempt_number
+    enum__Processing___Accepted___TemporaryFailure___Failed___Unconfirmed__ outcome
+    varchar_50_ error_code
+    datetime_3_ started_at
+    datetime_3_ finished_at
+  }
+  feedback_email_outbox {
+    char_36_ id PK
+    int_10__unsigned feedback_id FK
+    int_10__unsigned history_id FK
+    enum__Acknowledged___Resolved___Rejected___StatusUpdated__ kind
+    varchar_254_ recipient
+    text payload_json
+    enum__Pending___Processing___Sent___Failed__ state
+    tinyint_3__unsigned attempt_count
+    datetime_3_ next_attempt_at
+    char_36_ lease_token
+    datetime_3_ lease_expires_at
+    varchar_50_ last_error
+    datetime_3_ accepted_at
+    datetime_3_ created_at
+  }
+  feedback_email_retries {
+    bigint_20__unsigned id PK
+    char_36_ notification_id FK
+    int_10__unsigned requested_by FK
+    datetime_3_ created_at
+  }
+  feedback_notifications {
+    int_10__unsigned id PK
+    int_10__unsigned user_id FK
+    int_10__unsigned feedback_id FK
+    enum__StatusUpdated___AdminResponse___Published___Unpublished___SupportNew___SupportReply___SupportStatus__ kind
+    varchar_600_ message
+    varchar_100_ event_key
+    datetime_3_ read_at
+    datetime_3_ created_at
+    int_10__unsigned support_ticket_id FK
+  }
+  feedback_reactions {
+    int_10__unsigned id PK
+    int_10__unsigned feedback_id FK
+    int_10__unsigned user_id FK
+    enum__support___not_helpful__ kind
+    datetime created_at
+    datetime updated_at
+  }
+  feedback_responses {
+    int_10__unsigned id PK
+    int_10__unsigned feedback_id FK
+    int_10__unsigned admin_id FK
+    text body
+    datetime created_at
+  }
+  feedback_status_history {
+    int_10__unsigned id PK
+    int_10__unsigned feedback_id FK
+    enum__Submitted___Under_Review___In_Progress___Resolved___Closed__ previous_status
+    enum__Submitted___Under_Review___In_Progress___Resolved___Closed__ status
+    int_10__unsigned changed_by FK
+    datetime created_at
+    text resolution_summary
+    text additional_message
+    text rejection_reason
+    char_36_ request_key
+  }
+  login_migrations {
+    varchar_100_ name PK
+    datetime_3_ applied_at
+  }
+  sessions {
+    varchar_128_ session_id PK
+    bigint_20__unsigned expires
+    mediumtext data
+  }
+  support_history {
+    int_10__unsigned id PK
+    int_10__unsigned ticket_id FK
+    int_10__unsigned actor_id FK
+    enum__Created___UserReply___AdminReply___StatusChanged__ action
+    enum__Open___Pending___Closed__ previous_status
+    enum__Open___Pending___Closed__ status
+    int_10__unsigned version
+    char_36_ request_key
+    datetime_3_ created_at
+  }
+  support_messages {
+    int_10__unsigned id PK
+    int_10__unsigned ticket_id FK
+    int_10__unsigned sender_id FK
+    enum__student___admin__ sender_role
+    text body
+    char_36_ request_key
+    datetime_3_ created_at
+  }
+  support_tickets {
+    int_10__unsigned id PK
+    varchar_32_ reference
+    int_10__unsigned user_id FK
+    enum__Student___Faculty___Staff___Visitor__ affiliation
+    enum__Account_Issues___Feedback_Concerns___Technical_Support___Privacy_Concerns___General_Inquiry___Others__ category
+    varchar_150_ subject
+    enum__Open___Pending___Closed__ status
+    int_10__unsigned version
+    char_36_ request_key
+    datetime_3_ created_at
+    datetime_3_ updated_at
+  }
+  transparency_evidence {
+    int_10__unsigned id PK
+    int_10__unsigned report_id FK
+    mediumblob image
+  }
+  transparency_reports {
+    int_10__unsigned id PK
+    longtext draft_json
+    longtext published_json
+    int_10__unsigned version
+    int_10__unsigned published_version
+    int_10__unsigned created_by FK
+    int_10__unsigned updated_by FK
+    datetime_3_ created_at
+    datetime_3_ updated_at
+    datetime_3_ published_at
+    datetime_3_ public_updated_at
+  }
+  transparency_revisions {
+    int_10__unsigned id PK
+    int_10__unsigned report_id FK
+    enum__Published___Updated___Unpublished__ action
+    text note
+    longtext snapshot_json
+    int_10__unsigned changed_by FK
+    datetime_3_ created_at
+  }
+  users {
+    int_10__unsigned id PK
+    varchar_191_ google_id
+    varchar_200_ name
+    varchar_254_ email
+    varchar_255_ password_hash
+    tinyint_1_ must_change_password
+    varchar_2048_ avatar_url
+    enum__student___admin___security__ role
+    datetime created_at
+    datetime updated_at
+    datetime_3_ email_verified_at
+    datetime_3_ password_verified_at
+    int_10__unsigned session_version
+    tinyint_1_ legacy_active
+    enum__Student___Faculty___Staff___Visitor__ affiliation
+    varchar_254_ affiliation_email
+  }
+  users ||--o{ account_action_tokens : "user_id"
+  users |o--o{ comment_moderation : "reviewed_by"
+  feedback_comments ||--o| comment_moderation : "comment_id"
+  users ||--o{ comment_moderation_history : "actor_id"
+  feedback_comments ||--o{ comment_moderation_history : "comment_id"
+  feedback_comments ||--o{ comment_reports : "comment_id"
+  users |o--o{ comment_reports : "resolved_by"
+  users ||--o{ comment_reports : "reporter_id"
+  users |o--o{ email_verifications : "user_id"
+  emergency_reports ||--o{ emergency_history : "report_id"
+  users |o--o{ emergency_history : "actor_id"
+  users ||--o{ emergency_reports : "reporter_id"
+  users |o--o{ emergency_reports : "acknowledged_by"
+  users ||--o{ emergency_settings : "updated_by"
+  users ||--o{ emergency_settings_history : "actor_id"
+  users ||--o{ feedback : "user_id"
+  categories ||--o{ feedback : "category_id"
+  feedback ||--o{ feedback_comments : "feedback_id"
+  users ||--o{ feedback_comments : "user_id"
+  feedback_email_outbox ||--o{ feedback_email_attempts : "notification_id"
+  feedback_status_history ||--o| feedback_email_outbox : "history_id"
+  feedback ||--o{ feedback_email_outbox : "feedback_id"
+  feedback_email_outbox ||--o{ feedback_email_retries : "notification_id"
+  users ||--o{ feedback_email_retries : "requested_by"
+  users ||--o{ feedback_notifications : "user_id"
+  feedback |o--o{ feedback_notifications : "feedback_id"
+  support_tickets |o--o{ feedback_notifications : "support_ticket_id"
+  feedback ||--o{ feedback_reactions : "feedback_id"
+  users ||--o{ feedback_reactions : "user_id"
+  feedback ||--o{ feedback_responses : "feedback_id"
+  users ||--o{ feedback_responses : "admin_id"
+  users ||--o{ feedback_status_history : "changed_by"
+  feedback ||--o{ feedback_status_history : "feedback_id"
+  support_tickets ||--o{ support_history : "ticket_id"
+  users ||--o{ support_history : "actor_id"
+  support_tickets ||--o{ support_messages : "ticket_id"
+  users ||--o{ support_messages : "sender_id"
+  users ||--o{ support_tickets : "user_id"
+  transparency_reports ||--o{ transparency_evidence : "report_id"
+  users ||--o{ transparency_reports : "updated_by"
+  users ||--o{ transparency_reports : "created_by"
+  transparency_reports ||--o{ transparency_revisions : "report_id"
+  users ||--o{ transparency_revisions : "changed_by"

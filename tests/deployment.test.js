@@ -11,6 +11,24 @@ const { fixtureApp } = require('./support');
 const { saveImage, removeImage, uploadDir } = require('../src/services/uploads');
 const { loadConfig } = require('../src/config/env');
 
+test('health checks report database availability without creating sessions or exposing errors', async () => {
+  const ready=await fixtureApp({healthCheck:async()=>{}});
+  const response=await request(ready.app).get('/healthz').expect(200);
+  assert.deepEqual(response.body,{status:'ok'});assert.equal(response.headers['set-cookie'],undefined);
+  const unavailable=await fixtureApp({healthCheck:async()=>{throw new Error('private database details');}});
+  const failed=await request(unavailable.app).get('/healthz').expect(503);
+  assert.deepEqual(failed.body,{status:'unavailable'});
+});
+
+test('production rejects insecure origins and incomplete storage configuration', t => {
+  const settings={NODE_ENV:'production',SESSION_SECRET:'x'.repeat(48),APP_URL:'https://campus.example.test',ADMIN_EMAILS:'admin@example.test',UPLOAD_STORAGE:'cloudinary',CLOUDINARY_CLOUD_NAME:'test',CLOUDINARY_API_KEY:'test',CLOUDINARY_API_SECRET:'test',GOOGLE_CLIENT_ID:''};
+  const previous=Object.fromEntries(Object.keys(settings).map(key=>[key,process.env[key]]));Object.assign(process.env,settings);
+  t.after(()=>{for(const [key,value]of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value;}});
+  assert.equal(loadConfig({strict:true}).nodeEnv,'production');
+  process.env.APP_URL='http://localhost:3000';assert.throws(()=>loadConfig({strict:true}),/public HTTPS/);
+  process.env.APP_URL=settings.APP_URL;process.env.CLOUDINARY_API_SECRET='';assert.throws(()=>loadConfig({strict:true}),/CLOUDINARY/);
+});
+
 function cloudFixture(t) {
   const values = { SESSION_SECRET: 'isolated-deployment-test-secret-at-least-32-characters',
     UPLOAD_STORAGE: 'cloudinary', CLOUDINARY_CLOUD_NAME: 'isolated-test-cloud',

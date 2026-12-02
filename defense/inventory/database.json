@@ -1,0 +1,3300 @@
+{
+  "capturedAt": "2026-12-02T00:20:33.777Z",
+  "serverVersion": "10.4.32-MariaDB",
+  "scope": "Read-only local information_schema metadata; no row data or credentials",
+  "columns": [
+    {
+      "tableName": "account_action_tokens",
+      "name": "token_hash",
+      "type": "char(64)",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "account_action_tokens",
+      "name": "user_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "account_action_tokens",
+      "name": "purpose",
+      "type": "enum('verify','reset')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "account_action_tokens",
+      "name": "expires_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "account_action_tokens",
+      "name": "used_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "account_action_tokens",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "categories",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "categories",
+      "name": "name",
+      "type": "varchar(100)",
+      "nullable": "NO",
+      "columnKey": "UNI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "categories",
+      "name": "active",
+      "type": "tinyint(1)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "1",
+      "extra": ""
+    },
+    {
+      "tableName": "categories",
+      "name": "created_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": ""
+    },
+    {
+      "tableName": "categories",
+      "name": "updated_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": "on update current_timestamp()"
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "comment_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "state",
+      "type": "enum('Published','Pending','Approved','Removed')",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": "'Published'",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "reasons_json",
+      "type": "longtext",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "version",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "1",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "reviewed_by",
+      "type": "int(10) unsigned",
+      "nullable": "YES",
+      "columnKey": "MUL",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "reviewed_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "comment_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "actor_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "action",
+      "type": "enum('Submitted','Edited','Reported','Approved','Removed','Restored')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "state",
+      "type": "enum('Published','Pending','Approved','Removed')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "version",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "body_snapshot",
+      "type": "varchar(500)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "reasons_json",
+      "type": "longtext",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "note",
+      "type": "varchar(300)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "''",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "request_key",
+      "type": "varchar(100)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "comment_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "reporter_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "reason",
+      "type": "enum('harassment','offensive','spam','inappropriate','other')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "details",
+      "type": "varchar(300)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "''",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "resolved_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "resolved_by",
+      "type": "int(10) unsigned",
+      "nullable": "YES",
+      "columnKey": "MUL",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "email",
+      "type": "varchar(254)",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "challenge_id",
+      "type": "char(64)",
+      "nullable": "NO",
+      "columnKey": "UNI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "code_hash",
+      "type": "char(64)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "name",
+      "type": "varchar(200)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "password_hash",
+      "type": "varchar(255)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "expected_hash",
+      "type": "varchar(255)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "user_id",
+      "type": "int(10) unsigned",
+      "nullable": "YES",
+      "columnKey": "MUL",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "expires_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "attempts",
+      "type": "tinyint(3) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "0",
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "sent_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "consumed_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "hour_started_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "send_count",
+      "type": "tinyint(3) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "1",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "id",
+      "type": "bigint(20) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "report_id",
+      "type": "char(36)",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "actor_id",
+      "type": "int(10) unsigned",
+      "nullable": "YES",
+      "columnKey": "MUL",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "action",
+      "type": "varchar(40)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "previous_status",
+      "type": "varchar(20)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "status",
+      "type": "varchar(20)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "id",
+      "type": "char(36)",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "reporter_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "request_key",
+      "type": "char(36)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "type",
+      "type": "enum('Medical','Fire','Accident','Security Threat','Other')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "location",
+      "type": "varchar(200)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "description",
+      "type": "text",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "contact_number",
+      "type": "varchar(16)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "status",
+      "type": "enum('Submitted','Acknowledged','Responding','Resolved')",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": "'Submitted'",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "acknowledged_by",
+      "type": "int(10) unsigned",
+      "nullable": "YES",
+      "columnKey": "MUL",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "acknowledged_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "resolved_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "escalated_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "updated_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_settings",
+      "name": "id",
+      "type": "tinyint(3) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_settings",
+      "name": "guardhouse_number",
+      "type": "varchar(16)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "''",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_settings",
+      "name": "number_verified",
+      "type": "tinyint(1)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "0",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_settings",
+      "name": "escalation_minutes",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "3",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_settings",
+      "name": "updated_by",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_settings",
+      "name": "updated_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_settings_history",
+      "name": "id",
+      "type": "bigint(20) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "emergency_settings_history",
+      "name": "actor_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_settings_history",
+      "name": "settings_json",
+      "type": "text",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "emergency_settings_history",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "feedback",
+      "name": "user_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "category_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "reference",
+      "type": "varchar(40)",
+      "nullable": "YES",
+      "columnKey": "UNI",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "type",
+      "type": "enum('Suggestion','Complaint','Concern','General Feedback','Appreciation')",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "title",
+      "type": "varchar(150)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "description",
+      "type": "text",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "is_anonymous",
+      "type": "tinyint(1)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "0",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "attachment_path",
+      "type": "varchar(255)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "attachment_mime",
+      "type": "varchar(50)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "status",
+      "type": "enum('Submitted','Under Review','In Progress','Resolved','Closed')",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": "'Submitted'",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "is_published",
+      "type": "tinyint(1)",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": "0",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "published_at",
+      "type": "datetime",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "created_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback",
+      "name": "updated_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": "on update current_timestamp()"
+    },
+    {
+      "tableName": "feedback",
+      "name": "resolved_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "feedback_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "user_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "body",
+      "type": "varchar(500)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "is_hidden",
+      "type": "tinyint(1)",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": "0",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "created_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "updated_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": "on update current_timestamp()"
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "id",
+      "type": "bigint(20) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "notification_id",
+      "type": "char(36)",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "attempt_number",
+      "type": "tinyint(3) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "outcome",
+      "type": "enum('Processing','Accepted','TemporaryFailure','Failed','Unconfirmed')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "error_code",
+      "type": "varchar(50)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "started_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "finished_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "id",
+      "type": "char(36)",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "feedback_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "history_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "UNI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "kind",
+      "type": "enum('Acknowledged','Resolved','Rejected','StatusUpdated')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "recipient",
+      "type": "varchar(254)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "payload_json",
+      "type": "text",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "state",
+      "type": "enum('Pending','Processing','Sent','Failed')",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": "'Pending'",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "attempt_count",
+      "type": "tinyint(3) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "0",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "next_attempt_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "lease_token",
+      "type": "char(36)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "lease_expires_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "last_error",
+      "type": "varchar(50)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "accepted_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_retries",
+      "name": "id",
+      "type": "bigint(20) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "feedback_email_retries",
+      "name": "notification_id",
+      "type": "char(36)",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_retries",
+      "name": "requested_by",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_email_retries",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "user_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "feedback_id",
+      "type": "int(10) unsigned",
+      "nullable": "YES",
+      "columnKey": "MUL",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "kind",
+      "type": "enum('StatusUpdated','AdminResponse','Published','Unpublished','SupportNew','SupportReply','SupportStatus')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "message",
+      "type": "varchar(600)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "event_key",
+      "type": "varchar(100)",
+      "nullable": "NO",
+      "columnKey": "UNI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "read_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "support_ticket_id",
+      "type": "int(10) unsigned",
+      "nullable": "YES",
+      "columnKey": "MUL",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "feedback_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "user_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "kind",
+      "type": "enum('support','not_helpful')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "created_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "updated_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": "on update current_timestamp()"
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "feedback_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "admin_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "body",
+      "type": "text",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "created_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "feedback_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "previous_status",
+      "type": "enum('Submitted','Under Review','In Progress','Resolved','Closed')",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "status",
+      "type": "enum('Submitted','Under Review','In Progress','Resolved','Closed')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "changed_by",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "created_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "resolution_summary",
+      "type": "text",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "additional_message",
+      "type": "text",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "rejection_reason",
+      "type": "text",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "request_key",
+      "type": "char(36)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "login_migrations",
+      "name": "name",
+      "type": "varchar(100)",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "login_migrations",
+      "name": "applied_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "sessions",
+      "name": "session_id",
+      "type": "varchar(128)",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "sessions",
+      "name": "expires",
+      "type": "bigint(20) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "sessions",
+      "name": "data",
+      "type": "mediumtext",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_history",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "support_history",
+      "name": "ticket_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_history",
+      "name": "actor_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_history",
+      "name": "action",
+      "type": "enum('Created','UserReply','AdminReply','StatusChanged')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_history",
+      "name": "previous_status",
+      "type": "enum('Open','Pending','Closed')",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "support_history",
+      "name": "status",
+      "type": "enum('Open','Pending','Closed')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_history",
+      "name": "version",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_history",
+      "name": "request_key",
+      "type": "char(36)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_history",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "support_messages",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "support_messages",
+      "name": "ticket_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_messages",
+      "name": "sender_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_messages",
+      "name": "sender_role",
+      "type": "enum('student','admin')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_messages",
+      "name": "body",
+      "type": "text",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_messages",
+      "name": "request_key",
+      "type": "char(36)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_messages",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "reference",
+      "type": "varchar(32)",
+      "nullable": "YES",
+      "columnKey": "UNI",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "user_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "affiliation",
+      "type": "enum('Student','Faculty','Staff','Visitor')",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "category",
+      "type": "enum('Account Issues','Feedback Concerns','Technical Support','Privacy Concerns','General Inquiry','Others')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "subject",
+      "type": "varchar(150)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "status",
+      "type": "enum('Open','Pending','Closed')",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": "'Open'",
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "version",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "1",
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "request_key",
+      "type": "char(36)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "updated_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_evidence",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "transparency_evidence",
+      "name": "report_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_evidence",
+      "name": "image",
+      "type": "mediumblob",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "draft_json",
+      "type": "longtext",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "published_json",
+      "type": "longtext",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "version",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "1",
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "published_version",
+      "type": "int(10) unsigned",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "created_by",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "updated_by",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "updated_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "published_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "MUL",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "public_updated_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "report_id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "action",
+      "type": "enum('Published','Updated','Unpublished')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "note",
+      "type": "text",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "snapshot_json",
+      "type": "longtext",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "changed_by",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "MUL",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "created_at",
+      "type": "datetime(3)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp(3)",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "id",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "PRI",
+      "defaultValue": null,
+      "extra": "auto_increment"
+    },
+    {
+      "tableName": "users",
+      "name": "google_id",
+      "type": "varchar(191)",
+      "nullable": "YES",
+      "columnKey": "UNI",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "name",
+      "type": "varchar(200)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "email",
+      "type": "varchar(254)",
+      "nullable": "NO",
+      "columnKey": "UNI",
+      "defaultValue": null,
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "password_hash",
+      "type": "varchar(255)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "must_change_password",
+      "type": "tinyint(1)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "0",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "avatar_url",
+      "type": "varchar(2048)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "role",
+      "type": "enum('student','admin','security')",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "'student'",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "created_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "updated_at",
+      "type": "datetime",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "current_timestamp()",
+      "extra": "on update current_timestamp()"
+    },
+    {
+      "tableName": "users",
+      "name": "email_verified_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "password_verified_at",
+      "type": "datetime(3)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "session_version",
+      "type": "int(10) unsigned",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "0",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "legacy_active",
+      "type": "tinyint(1)",
+      "nullable": "NO",
+      "columnKey": "",
+      "defaultValue": "0",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "affiliation",
+      "type": "enum('Student','Faculty','Staff','Visitor')",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    },
+    {
+      "tableName": "users",
+      "name": "affiliation_email",
+      "type": "varchar(254)",
+      "nullable": "YES",
+      "columnKey": "",
+      "defaultValue": "NULL",
+      "extra": ""
+    }
+  ],
+  "relations": [
+    {
+      "child": "account_action_tokens",
+      "childColumn": "user_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "account_action_tokens_ibfk_1"
+    },
+    {
+      "child": "comment_moderation",
+      "childColumn": "reviewed_by",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "comment_moderation_ibfk_2"
+    },
+    {
+      "child": "comment_moderation",
+      "childColumn": "comment_id",
+      "parent": "feedback_comments",
+      "parentColumn": "id",
+      "constraintName": "comment_moderation_ibfk_1"
+    },
+    {
+      "child": "comment_moderation_history",
+      "childColumn": "actor_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "comment_moderation_history_ibfk_2"
+    },
+    {
+      "child": "comment_moderation_history",
+      "childColumn": "comment_id",
+      "parent": "feedback_comments",
+      "parentColumn": "id",
+      "constraintName": "comment_moderation_history_ibfk_1"
+    },
+    {
+      "child": "comment_reports",
+      "childColumn": "comment_id",
+      "parent": "feedback_comments",
+      "parentColumn": "id",
+      "constraintName": "comment_reports_ibfk_1"
+    },
+    {
+      "child": "comment_reports",
+      "childColumn": "resolved_by",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "comment_reports_ibfk_3"
+    },
+    {
+      "child": "comment_reports",
+      "childColumn": "reporter_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "comment_reports_ibfk_2"
+    },
+    {
+      "child": "email_verifications",
+      "childColumn": "user_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "email_verifications_ibfk_1"
+    },
+    {
+      "child": "emergency_history",
+      "childColumn": "report_id",
+      "parent": "emergency_reports",
+      "parentColumn": "id",
+      "constraintName": "emergency_history_ibfk_1"
+    },
+    {
+      "child": "emergency_history",
+      "childColumn": "actor_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "emergency_history_ibfk_2"
+    },
+    {
+      "child": "emergency_reports",
+      "childColumn": "reporter_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "emergency_reports_ibfk_1"
+    },
+    {
+      "child": "emergency_reports",
+      "childColumn": "acknowledged_by",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "emergency_reports_ibfk_2"
+    },
+    {
+      "child": "emergency_settings",
+      "childColumn": "updated_by",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "emergency_settings_ibfk_1"
+    },
+    {
+      "child": "emergency_settings_history",
+      "childColumn": "actor_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "emergency_settings_history_ibfk_1"
+    },
+    {
+      "child": "feedback",
+      "childColumn": "user_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "feedback_user_fk"
+    },
+    {
+      "child": "feedback",
+      "childColumn": "category_id",
+      "parent": "categories",
+      "parentColumn": "id",
+      "constraintName": "feedback_category_fk"
+    },
+    {
+      "child": "feedback_comments",
+      "childColumn": "feedback_id",
+      "parent": "feedback",
+      "parentColumn": "id",
+      "constraintName": "comment_feedback_fk"
+    },
+    {
+      "child": "feedback_comments",
+      "childColumn": "user_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "comment_user_fk"
+    },
+    {
+      "child": "feedback_email_attempts",
+      "childColumn": "notification_id",
+      "parent": "feedback_email_outbox",
+      "parentColumn": "id",
+      "constraintName": "feedback_email_attempts_ibfk_1"
+    },
+    {
+      "child": "feedback_email_outbox",
+      "childColumn": "history_id",
+      "parent": "feedback_status_history",
+      "parentColumn": "id",
+      "constraintName": "feedback_email_outbox_ibfk_2"
+    },
+    {
+      "child": "feedback_email_outbox",
+      "childColumn": "feedback_id",
+      "parent": "feedback",
+      "parentColumn": "id",
+      "constraintName": "feedback_email_outbox_ibfk_1"
+    },
+    {
+      "child": "feedback_email_retries",
+      "childColumn": "notification_id",
+      "parent": "feedback_email_outbox",
+      "parentColumn": "id",
+      "constraintName": "feedback_email_retries_ibfk_1"
+    },
+    {
+      "child": "feedback_email_retries",
+      "childColumn": "requested_by",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "feedback_email_retries_ibfk_2"
+    },
+    {
+      "child": "feedback_notifications",
+      "childColumn": "user_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "notification_owner_fk"
+    },
+    {
+      "child": "feedback_notifications",
+      "childColumn": "feedback_id",
+      "parent": "feedback",
+      "parentColumn": "id",
+      "constraintName": "notification_feedback_fk"
+    },
+    {
+      "child": "feedback_notifications",
+      "childColumn": "support_ticket_id",
+      "parent": "support_tickets",
+      "parentColumn": "id",
+      "constraintName": "notification_support_fk"
+    },
+    {
+      "child": "feedback_reactions",
+      "childColumn": "feedback_id",
+      "parent": "feedback",
+      "parentColumn": "id",
+      "constraintName": "reaction_feedback_fk"
+    },
+    {
+      "child": "feedback_reactions",
+      "childColumn": "user_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "reaction_user_fk"
+    },
+    {
+      "child": "feedback_responses",
+      "childColumn": "feedback_id",
+      "parent": "feedback",
+      "parentColumn": "id",
+      "constraintName": "response_feedback_fk"
+    },
+    {
+      "child": "feedback_responses",
+      "childColumn": "admin_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "response_admin_fk"
+    },
+    {
+      "child": "feedback_status_history",
+      "childColumn": "changed_by",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "history_user_fk"
+    },
+    {
+      "child": "feedback_status_history",
+      "childColumn": "feedback_id",
+      "parent": "feedback",
+      "parentColumn": "id",
+      "constraintName": "history_feedback_fk"
+    },
+    {
+      "child": "support_history",
+      "childColumn": "ticket_id",
+      "parent": "support_tickets",
+      "parentColumn": "id",
+      "constraintName": "support_history_ticket_fk"
+    },
+    {
+      "child": "support_history",
+      "childColumn": "actor_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "support_history_actor_fk"
+    },
+    {
+      "child": "support_messages",
+      "childColumn": "ticket_id",
+      "parent": "support_tickets",
+      "parentColumn": "id",
+      "constraintName": "support_message_ticket_fk"
+    },
+    {
+      "child": "support_messages",
+      "childColumn": "sender_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "support_message_sender_fk"
+    },
+    {
+      "child": "support_tickets",
+      "childColumn": "user_id",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "support_owner_fk"
+    },
+    {
+      "child": "transparency_evidence",
+      "childColumn": "report_id",
+      "parent": "transparency_reports",
+      "parentColumn": "id",
+      "constraintName": "transparency_evidence_ibfk_1"
+    },
+    {
+      "child": "transparency_reports",
+      "childColumn": "updated_by",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "transparency_reports_ibfk_2"
+    },
+    {
+      "child": "transparency_reports",
+      "childColumn": "created_by",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "transparency_reports_ibfk_1"
+    },
+    {
+      "child": "transparency_revisions",
+      "childColumn": "report_id",
+      "parent": "transparency_reports",
+      "parentColumn": "id",
+      "constraintName": "transparency_revisions_ibfk_1"
+    },
+    {
+      "child": "transparency_revisions",
+      "childColumn": "changed_by",
+      "parent": "users",
+      "parentColumn": "id",
+      "constraintName": "transparency_revisions_ibfk_2"
+    }
+  ],
+  "indexes": [
+    {
+      "tableName": "account_action_tokens",
+      "name": "account_token_requests",
+      "nonUnique": 1,
+      "columnName": "user_id",
+      "position": 1
+    },
+    {
+      "tableName": "account_action_tokens",
+      "name": "account_token_requests",
+      "nonUnique": 1,
+      "columnName": "purpose",
+      "position": 2
+    },
+    {
+      "tableName": "account_action_tokens",
+      "name": "account_token_requests",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 3
+    },
+    {
+      "tableName": "account_action_tokens",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "token_hash",
+      "position": 1
+    },
+    {
+      "tableName": "categories",
+      "name": "categories_name_unique",
+      "nonUnique": 0,
+      "columnName": "name",
+      "position": 1
+    },
+    {
+      "tableName": "categories",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "comment_review_state",
+      "nonUnique": 1,
+      "columnName": "state",
+      "position": 1
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "comment_review_state",
+      "nonUnique": 1,
+      "columnName": "comment_id",
+      "position": 2
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "comment_id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_moderation",
+      "name": "reviewed_by",
+      "nonUnique": 1,
+      "columnName": "reviewed_by",
+      "position": 1
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "actor_id",
+      "nonUnique": 1,
+      "columnName": "actor_id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "comment_action_key",
+      "nonUnique": 0,
+      "columnName": "comment_id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "comment_action_key",
+      "nonUnique": 0,
+      "columnName": "request_key",
+      "position": 2
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "comment_history_time",
+      "nonUnique": 1,
+      "columnName": "comment_id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "comment_history_time",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 2
+    },
+    {
+      "tableName": "comment_moderation_history",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "comment_open_reports",
+      "nonUnique": 1,
+      "columnName": "comment_id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "comment_open_reports",
+      "nonUnique": 1,
+      "columnName": "resolved_at",
+      "position": 2
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "comment_reporter_unique",
+      "nonUnique": 0,
+      "columnName": "comment_id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "comment_reporter_unique",
+      "nonUnique": 0,
+      "columnName": "reporter_id",
+      "position": 2
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "reporter_id",
+      "nonUnique": 1,
+      "columnName": "reporter_id",
+      "position": 1
+    },
+    {
+      "tableName": "comment_reports",
+      "name": "resolved_by",
+      "nonUnique": 1,
+      "columnName": "resolved_by",
+      "position": 1
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "challenge_id",
+      "nonUnique": 0,
+      "columnName": "challenge_id",
+      "position": 1
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "email",
+      "position": 1
+    },
+    {
+      "tableName": "email_verifications",
+      "name": "user_id",
+      "nonUnique": 1,
+      "columnName": "user_id",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "actor_id",
+      "nonUnique": 1,
+      "columnName": "actor_id",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "emergency_history_report",
+      "nonUnique": 1,
+      "columnName": "report_id",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "emergency_history_report",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 2
+    },
+    {
+      "tableName": "emergency_history",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "acknowledged_by",
+      "nonUnique": 1,
+      "columnName": "acknowledged_by",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "emergency_owner",
+      "nonUnique": 1,
+      "columnName": "reporter_id",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "emergency_owner",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 2
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "emergency_pending",
+      "nonUnique": 1,
+      "columnName": "status",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "emergency_pending",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 2
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "emergency_request",
+      "nonUnique": 0,
+      "columnName": "reporter_id",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "emergency_request",
+      "nonUnique": 0,
+      "columnName": "request_key",
+      "position": 2
+    },
+    {
+      "tableName": "emergency_reports",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_settings",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_settings",
+      "name": "updated_by",
+      "nonUnique": 1,
+      "columnName": "updated_by",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_settings_history",
+      "name": "actor_id",
+      "nonUnique": 1,
+      "columnName": "actor_id",
+      "position": 1
+    },
+    {
+      "tableName": "emergency_settings_history",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_category_fk",
+      "nonUnique": 1,
+      "columnName": "category_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_owner_created",
+      "nonUnique": 1,
+      "columnName": "user_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_owner_created",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 2
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_owner_created",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 3
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_publication",
+      "nonUnique": 1,
+      "columnName": "is_published",
+      "position": 1
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_publication",
+      "nonUnique": 1,
+      "columnName": "published_at",
+      "position": 2
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_publication",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 3
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_reference_unique",
+      "nonUnique": 0,
+      "columnName": "reference",
+      "position": 1
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_status_created",
+      "nonUnique": 1,
+      "columnName": "status",
+      "position": 1
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_status_created",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 2
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_type_category",
+      "nonUnique": 1,
+      "columnName": "type",
+      "position": 1
+    },
+    {
+      "tableName": "feedback",
+      "name": "feedback_type_category",
+      "nonUnique": 1,
+      "columnName": "category_id",
+      "position": 2
+    },
+    {
+      "tableName": "feedback",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "comments_feedback_visibility_time",
+      "nonUnique": 1,
+      "columnName": "feedback_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "comments_feedback_visibility_time",
+      "nonUnique": 1,
+      "columnName": "is_hidden",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "comments_feedback_visibility_time",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 3
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "comments_feedback_visibility_time",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 4
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "comments_moderation",
+      "nonUnique": 1,
+      "columnName": "is_hidden",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "comments_moderation",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "comments_user",
+      "nonUnique": 1,
+      "columnName": "user_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_comments",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "feedback_email_attempt",
+      "nonUnique": 0,
+      "columnName": "notification_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "feedback_email_attempt",
+      "nonUnique": 0,
+      "columnName": "attempt_number",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_email_attempts",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "feedback_email_event",
+      "nonUnique": 0,
+      "columnName": "history_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "feedback_email_feedback",
+      "nonUnique": 1,
+      "columnName": "feedback_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "feedback_email_feedback",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "feedback_email_ready",
+      "nonUnique": 1,
+      "columnName": "state",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "feedback_email_ready",
+      "nonUnique": 1,
+      "columnName": "next_attempt_at",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_email_outbox",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_email_retries",
+      "name": "notification_id",
+      "nonUnique": 1,
+      "columnName": "notification_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_email_retries",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_email_retries",
+      "name": "requested_by",
+      "nonUnique": 1,
+      "columnName": "requested_by",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "notification_event",
+      "nonUnique": 0,
+      "columnName": "event_key",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "notification_feedback_fk",
+      "nonUnique": 1,
+      "columnName": "feedback_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "notification_owner_unread",
+      "nonUnique": 1,
+      "columnName": "user_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "notification_owner_unread",
+      "nonUnique": 1,
+      "columnName": "read_at",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "notification_owner_unread",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 3
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "notification_support_fk",
+      "nonUnique": 1,
+      "columnName": "support_ticket_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_notifications",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "reactions_feedback_kind",
+      "nonUnique": 1,
+      "columnName": "feedback_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "reactions_feedback_kind",
+      "nonUnique": 1,
+      "columnName": "kind",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "reactions_feedback_user_unique",
+      "nonUnique": 0,
+      "columnName": "feedback_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "reactions_feedback_user_unique",
+      "nonUnique": 0,
+      "columnName": "user_id",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_reactions",
+      "name": "reactions_user",
+      "nonUnique": 1,
+      "columnName": "user_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "responses_feedback_time",
+      "nonUnique": 1,
+      "columnName": "feedback_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "responses_feedback_time",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "responses_feedback_time",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 3
+    },
+    {
+      "tableName": "feedback_responses",
+      "name": "response_admin_fk",
+      "nonUnique": 1,
+      "columnName": "admin_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "feedback_status_request",
+      "nonUnique": 0,
+      "columnName": "feedback_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "feedback_status_request",
+      "nonUnique": 0,
+      "columnName": "request_key",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "history_feedback_time",
+      "nonUnique": 1,
+      "columnName": "feedback_id",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "history_feedback_time",
+      "nonUnique": 1,
+      "columnName": "created_at",
+      "position": 2
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "history_feedback_time",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 3
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "history_user_fk",
+      "nonUnique": 1,
+      "columnName": "changed_by",
+      "position": 1
+    },
+    {
+      "tableName": "feedback_status_history",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "login_migrations",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "name",
+      "position": 1
+    },
+    {
+      "tableName": "sessions",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "session_id",
+      "position": 1
+    },
+    {
+      "tableName": "sessions",
+      "name": "sessions_expiry",
+      "nonUnique": 1,
+      "columnName": "expires",
+      "position": 1
+    },
+    {
+      "tableName": "support_history",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "support_history",
+      "name": "support_action_request",
+      "nonUnique": 0,
+      "columnName": "actor_id",
+      "position": 1
+    },
+    {
+      "tableName": "support_history",
+      "name": "support_action_request",
+      "nonUnique": 0,
+      "columnName": "request_key",
+      "position": 2
+    },
+    {
+      "tableName": "support_history",
+      "name": "support_history_ticket",
+      "nonUnique": 1,
+      "columnName": "ticket_id",
+      "position": 1
+    },
+    {
+      "tableName": "support_history",
+      "name": "support_history_ticket",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 2
+    },
+    {
+      "tableName": "support_messages",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "support_messages",
+      "name": "support_message_request",
+      "nonUnique": 0,
+      "columnName": "ticket_id",
+      "position": 1
+    },
+    {
+      "tableName": "support_messages",
+      "name": "support_message_request",
+      "nonUnique": 0,
+      "columnName": "sender_id",
+      "position": 2
+    },
+    {
+      "tableName": "support_messages",
+      "name": "support_message_request",
+      "nonUnique": 0,
+      "columnName": "request_key",
+      "position": 3
+    },
+    {
+      "tableName": "support_messages",
+      "name": "support_message_sender_fk",
+      "nonUnique": 1,
+      "columnName": "sender_id",
+      "position": 1
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "support_owner_updated",
+      "nonUnique": 1,
+      "columnName": "user_id",
+      "position": 1
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "support_owner_updated",
+      "nonUnique": 1,
+      "columnName": "updated_at",
+      "position": 2
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "support_owner_updated",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 3
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "support_reference",
+      "nonUnique": 0,
+      "columnName": "reference",
+      "position": 1
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "support_status_updated",
+      "nonUnique": 1,
+      "columnName": "status",
+      "position": 1
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "support_status_updated",
+      "nonUnique": 1,
+      "columnName": "updated_at",
+      "position": 2
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "support_status_updated",
+      "nonUnique": 1,
+      "columnName": "id",
+      "position": 3
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "support_submission",
+      "nonUnique": 0,
+      "columnName": "user_id",
+      "position": 1
+    },
+    {
+      "tableName": "support_tickets",
+      "name": "support_submission",
+      "nonUnique": 0,
+      "columnName": "request_key",
+      "position": 2
+    },
+    {
+      "tableName": "transparency_evidence",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "transparency_evidence",
+      "name": "report_id",
+      "nonUnique": 1,
+      "columnName": "report_id",
+      "position": 1
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "created_by",
+      "nonUnique": 1,
+      "columnName": "created_by",
+      "position": 1
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "transparency_public_date",
+      "nonUnique": 1,
+      "columnName": "published_at",
+      "position": 1
+    },
+    {
+      "tableName": "transparency_reports",
+      "name": "updated_by",
+      "nonUnique": 1,
+      "columnName": "updated_by",
+      "position": 1
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "changed_by",
+      "nonUnique": 1,
+      "columnName": "changed_by",
+      "position": 1
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "transparency_revisions",
+      "name": "report_id",
+      "nonUnique": 1,
+      "columnName": "report_id",
+      "position": 1
+    },
+    {
+      "tableName": "users",
+      "name": "PRIMARY",
+      "nonUnique": 0,
+      "columnName": "id",
+      "position": 1
+    },
+    {
+      "tableName": "users",
+      "name": "users_email_unique",
+      "nonUnique": 0,
+      "columnName": "email",
+      "position": 1
+    },
+    {
+      "tableName": "users",
+      "name": "users_google_id_unique",
+      "nonUnique": 0,
+      "columnName": "google_id",
+      "position": 1
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 <div class="detail-layout">
   <div><%- include('../partials/detail-content') %></div>
   <aside class="admin-tools">
+    <section class="section"><h2>Campus transparency</h2><p>Turn this concern into a reviewed public progress report.</p><a class="button button-secondary" href="/admin/transparency/new?feedbackId=<%= feedback.id %>">Create transparency report</a></section>
     <section class="section feedback-update">
       <h2>Update Feedback</h2>
       <% const draftStatus = statuses.includes(updateDraft.status) ? updateDraft.status : feedback.status; const method = ['web','email','both'].includes(updateDraft.notificationMethod) ? updateDraft.notificationMethod : 'both'; %>

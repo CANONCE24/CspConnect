@@ -1,0 +1,7 @@
+{
+  "sourceTables": 28,
+  "localTables": 28,
+  "missingLocally": [],
+  "localAdditionalTables": [],
+  "note": "Table-name comparison only; full columns and indexes available in database.json. Migration correctness separately exercised in disposable database tests."
+}

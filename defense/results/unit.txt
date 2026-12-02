@@ -1,0 +1,462 @@
+TAP version 13
+# Subtest: account information is authenticated and profile updates cannot change email, role, or another user
+ok 1 - account information is authenticated and profile updates cannot change email, role, or another user
+  ---
+  duration_ms: 870.0162
+  type: 'test'
+  ...
+# Subtest: profile photos validate image bytes, resize safely, load only while referenced, and can be replaced and removed
+ok 2 - profile photos validate image bytes, resize safely, load only while referenced, and can be replaced and removed
+  ---
+  duration_ms: 494.7146
+  type: 'test'
+  ...
+# Subtest: a failed profile database update does not leave an uploaded photo behind
+ok 3 - a failed profile database update does not leave an uploaded photo behind
+  ---
+  duration_ms: 81.8231
+  type: 'test'
+  ...
+# Subtest: affiliation authentication, preservation and authorization with real MySQL
+ok 4 - affiliation authentication, preservation and authorization with real MySQL # SKIP
+  ---
+  duration_ms: 2.4662
+  type: 'test'
+  ...
+# Subtest: institutional affiliation uses exact case-insensitive configured domains
+ok 5 - institutional affiliation uses exact case-insensitive configured domains
+  ---
+  duration_ms: 2.2646
+  type: 'test'
+  ...
+# Subtest: profile completion requires verified ownership and a saved affiliation for the current email
+ok 6 - profile completion requires verified ownership and a saved affiliation for the current email
+  ---
+  duration_ms: 0.5077
+  type: 'test'
+  ...
+# Subtest: email sign-up stages a bcrypt password and requires OTP activation before creating an account
+ok 7 - email sign-up stages a bcrypt password and requires OTP activation before creating an account
+  ---
+  duration_ms: 2151.5969
+  type: 'test'
+  ...
+# Subtest: password changes validate the current password, show one error, and replace the old credential
+ok 8 - password changes validate the current password, show one error, and replace the old credential
+  ---
+  duration_ms: 3031.213
+  type: 'test'
+  ...
+# Subtest: password sign-in preserves provisioned roles and requires the server allowlist
+ok 9 - password sign-in preserves provisioned roles and requires the server allowlist
+  ---
+  duration_ms: 2960.7917
+  type: 'test'
+  ...
+# Subtest: initial administrator password change is required before accessing app routes
+ok 10 - initial administrator password change is required before accessing app routes
+  ---
+  duration_ms: 1205.3465
+  type: 'test'
+  ...
+# Subtest: removing admin access from an existing session also updates model authorization
+ok 11 - removing admin access from an existing session also updates model authorization
+  ---
+  duration_ms: 965.3013
+  type: 'test'
+  ...
+# Subtest: Google-only users can add an email password without an existing password
+ok 12 - Google-only users can add an email password without an existing password
+  ---
+  duration_ms: 1187.3302
+  type: 'test'
+  ...
+# Subtest: unsupported or empty bodies are rejected by form validation without server errors
+ok 13 - unsupported or empty bodies are rejected by form validation without server errors
+  ---
+  duration_ms: 758.7905
+  type: 'test'
+  ...
+# Subtest: English and Filipino signals match boundaries, case, accents, leetspeak and simple disguises
+ok 14 - English and Filipino signals match boundaries, case, accents, leetspeak and simple disguises
+  ---
+  duration_ms: 101.5278
+  type: 'test'
+  ...
+# Subtest: spam and link heuristics prioritize review without hiding all links
+ok 15 - spam and link heuristics prioritize review without hiding all links
+  ---
+  duration_ms: 74.13
+  type: 'test'
+  ...
+# Subtest: comment screening, reports, audited decisions and edits in an owned temporary database
+ok 16 - comment screening, reports, audited decisions and edits in an owned temporary database # SKIP
+  ---
+  duration_ms: 2.2692
+  type: 'test'
+  ...
+# Subtest: real MariaDB integration in a newly created, owned temporary database
+ok 17 - real MariaDB integration in a newly created, owned temporary database # SKIP
+  ---
+  duration_ms: 2.0842
+  type: 'test'
+  ...
+# Subtest: guardhouse error recovery points to its authorized dashboard
+ok 18 - guardhouse error recovery points to its authorized dashboard
+  ---
+  duration_ms: 620.5352
+  type: 'test'
+  ...
+# Subtest: static asset reloads do not consume the dynamic request allowance
+ok 19 - static asset reloads do not consume the dynamic request allowance
+  ---
+  duration_ms: 8463.4788
+  type: 'test'
+  ...
+# Subtest: profile names reject control characters without persisting them
+ok 20 - profile names reject control characters without persisting them
+  ---
+  duration_ms: 46.2307
+  type: 'test'
+  ...
+# Subtest: health checks report database availability without creating sessions or exposing errors
+ok 21 - health checks report database availability without creating sessions or exposing errors
+  ---
+  duration_ms: 578.6277
+  type: 'test'
+  ...
+# Subtest: production rejects insecure origins and incomplete storage configuration
+ok 22 - production rejects insecure origins and incomplete storage configuration
+  ---
+  duration_ms: 3.6567
+  type: 'test'
+  ...
+# Subtest: production login sets secure cookies behind Render while local HTTP still works
+ok 23 - production login sets secure cookies behind Render while local HTTP still works
+  ---
+  duration_ms: 108.9572
+  type: 'test'
+  ...
+# Subtest: Cloudinary attachments preserve ownership and publication checks without exposing signed URLs
+ok 24 - Cloudinary attachments preserve ownership and publication checks without exposing signed URLs
+  ---
+  duration_ms: 302.4822
+  type: 'test'
+  ...
+# Subtest: Cloudinary profile photos resize, remain protected, and are removed after failed saves
+ok 25 - Cloudinary profile photos resize, remain protected, and are removed after failed saves
+  ---
+  duration_ms: 296.9795
+  type: 'test'
+  ...
+# Subtest: Cloudinary failures never silently save uploads to ephemeral disk
+ok 26 - Cloudinary failures never silently save uploads to ephemeral disk
+  ---
+  duration_ms: 17.8551
+  type: 'test'
+  ...
+# Subtest: feedback emails: real database transactions, local SMTP, retries, privacy, and browser workflows
+ok 27 - feedback emails: real database transactions, local SMTP, retries, privacy, and browser workflows # SKIP
+  ---
+  duration_ms: 2.2824
+  type: 'test'
+  ...
+# Subtest: email templates contain text/HTML alternatives, escaped content, secure links, and appreciation
+ok 28 - email templates contain text/HTML alternatives, escaped content, secure links, and appreciation
+  ---
+  duration_ms: 24.3299
+  type: 'test'
+  ...
+# Subtest: recipient validation and safe SMTP configuration
+ok 29 - recipient validation and safe SMTP configuration
+  ---
+  duration_ms: 0.9293
+  type: 'test'
+  ...
+# Subtest: worker distinguishes temporary SMTP failure, permanent rejection, and ambiguous handoff
+ok 30 - worker distinguishes temporary SMTP failure, permanent rejection, and ambiguous handoff
+  ---
+  duration_ms: 0.855
+  type: 'test'
+  ...
+# Subtest: disabled worker does not claim queued emails; an accepted message is not labeled delivered
+ok 31 - disabled worker does not claim queued emails; an accepted message is not labeled delivered
+  ---
+  duration_ms: 4.8645
+  type: 'test'
+  ...
+# Subtest: emergency real database, authenticated Socket.IO, recovery, browser audio and mobile flow
+ok 32 - emergency real database, authenticated Socket.IO, recovery, browser audio and mobile flow # SKIP
+  ---
+  duration_ms: 2.4866
+  type: 'test'
+  ...
+# Subtest: emergency validation, contact configuration, and role allowlists
+ok 33 - emergency validation, contact configuration, and role allowlists
+  ---
+  duration_ms: 7.2161
+  type: 'test'
+  ...
+# Emergency live delivery failed; saved report remains available: Error
+# Subtest: emergency HTTP pages, role denial, CSRF, and saved submission surviving live-delivery failure
+ok 34 - emergency HTTP pages, role denial, CSRF, and saved submission surviving live-delivery failure
+  ---
+  duration_ms: 853.1969
+  type: 'test'
+  ...
+# Subtest: hosted setup requires an explicit matching target and refuses existing tables or views
+ok 35 - hosted setup requires an explicit matching target and refuses existing tables or views
+  ---
+  duration_ms: 22.4499
+  type: 'test'
+  ...
+# Subtest: hosted setup imports the full fresh schema into a provider-assigned empty database
+ok 36 - hosted setup imports the full fresh schema into a provider-assigned empty database
+  ---
+  duration_ms: 5.1956
+  type: 'test'
+  ...
+# Subtest: login, security headers, and unauthenticated access
+ok 37 - login, security headers, and unauthenticated access
+  ---
+  duration_ms: 615.0267
+  type: 'test'
+  ...
+# Subtest: OAuth authorization uses state and rejects missing or mismatched callback state without provider calls
+ok 38 - OAuth authorization uses state and rejects missing or mismatched callback state without provider calls
+  ---
+  duration_ms: 216.0819
+  type: 'test'
+  ...
+# Subtest: Google strategy rejects unverified identities, accepts external domains and forwards server allowlist only
+ok 39 - Google strategy rejects unverified identities, accepts external domains and forwards server allowlist only
+  ---
+  duration_ms: 4.9566
+  type: 'test'
+  ...
+# Subtest: server allowlist controls administration; stored role and browser IDs do not grant it
+ok 40 - server allowlist controls administration; stored role and browser IDs do not grant it
+  ---
+  duration_ms: 266.581
+  type: 'test'
+  ...
+# Subtest: institutional classification does not restrict external-domain sessions
+ok 41 - institutional classification does not restrict external-domain sessions
+  ---
+  duration_ms: 68.1516
+  type: 'test'
+  ...
+# Subtest: private ownership and published-only community visibility
+ok 42 - private ownership and published-only community visibility
+  ---
+  duration_ms: 243.5824
+  type: 'test'
+  ...
+# Subtest: anonymous community HTML excludes identity and private responses
+ok 43 - anonymous community HTML excludes identity and private responses
+  ---
+  duration_ms: 124.7399
+  type: 'test'
+  ...
+# Subtest: CSRF rejects missing, malformed, and another-session tokens before mutations
+ok 44 - CSRF rejects missing, malformed, and another-session tokens before mutations
+  ---
+  duration_ms: 221.0214
+  type: 'test'
+  ...
+# Subtest: feedback, account, and category values escape hostile content in templates
+ok 45 - feedback, account, and category values escape hostile content in templates
+  ---
+  duration_ms: 95.5753
+  type: 'test'
+  ...
+# Subtest: feedback validates on server, records authenticated owner, and remains private
+ok 46 - feedback validates on server, records authenticated owner, and remains private
+  ---
+  duration_ms: 191.3368
+  type: 'test'
+  ...
+# Subtest: image uploads reject invalid type, extension, bytes, mismatch, and excessive size
+ok 47 - image uploads reject invalid type, extension, bytes, mismatch, and excessive size
+  ---
+  duration_ms: 213.3222
+  type: 'test'
+  ...
+# Subtest: form byte limits accept valid multilingual text while character validation still enforces bounds
+ok 48 - form byte limits accept valid multilingual text while character validation still enforces bounds
+  ---
+  duration_ms: 117.6697
+  type: 'test'
+  ...
+# Subtest: valid image is normalized, privately accessible, and never served by static uploads
+ok 49 - valid image is normalized, privately accessible, and never served by static uploads
+  ---
+  duration_ms: 140.8255
+  type: 'test'
+  ...
+# Subtest: reactions use session identity and support switching/removal on published feedback only
+ok 50 - reactions use session identity and support switching/removal on published feedback only
+  ---
+  duration_ms: 113.591
+  type: 'test'
+  ...
+# Subtest: JSON reactions return saved counts, toggle and switch, and keep student/CSRF/publication checks
+ok 51 - JSON reactions return saved counts, toggle and switch, and keep student/CSRF/publication checks
+  ---
+  duration_ms: 213.4844
+  type: 'test'
+  ...
+# Subtest: community sorting retains filters and pagination, falls back safely, and supplies admin support tables
+ok 52 - community sorting retains filters and pagination, falls back safely, and supplies admin support tables
+  ---
+  duration_ms: 239.2639
+  type: 'test'
+  ...
+# Subtest: comments validate codepoint length, trim whitespace, escape content, and honor moderation
+ok 53 - comments validate codepoint length, trim whitespace, escape content, and honor moderation
+  ---
+  duration_ms: 203.2011
+  type: 'test'
+  ...
+# Subtest: admin status history, official response, publication, and input validation
+ok 54 - admin status history, official response, publication, and input validation
+  ---
+  duration_ms: 181.7229
+  type: 'test'
+  ...
+# Subtest: search/filter/page inputs are bounded, scoped and escaped in EJS
+ok 55 - search/filter/page inputs are bounded, scoped and escaped in EJS
+  ---
+  duration_ms: 60.0222
+  type: 'test'
+  ...
+# Subtest: Professor returns friendly missing-key/error messages and never exposes the key
+ok 56 - Professor returns friendly missing-key/error messages and never exposes the key
+  ---
+  duration_ms: 47.385
+  type: 'test'
+  ...
+# Subtest: logout destroys authenticated session and requires CSRF
+ok 57 - logout destroys authenticated session and requires CSRF
+  ---
+  duration_ms: 60.9693
+  type: 'test'
+  ...
+# Subtest: six-digit activation and explicit Google linking with real database and local SMTP
+ok 58 - six-digit activation and explicit Google linking with real database and local SMTP # SKIP
+  ---
+  duration_ms: 1.8505
+  type: 'test'
+  ...
+# Subtest: Google verification checks the signed token, issuer, audience, expiry and verified-email claim
+ok 59 - Google verification checks the signed token, issuer, audience, expiry and verified-email claim
+  ---
+  duration_ms: 298.6429
+  type: 'test'
+  ...
+# Subtest: new passwords use bcrypt without silently truncating multibyte passwords; legacy scrypt still verifies
+ok 60 - new passwords use bcrypt without silently truncating multibyte passwords; legacy scrypt still verifies
+  ---
+  duration_ms: 1296.7407
+  type: 'test'
+  ...
+# Subtest: local response templates use actual feedback details for every existing type and status
+ok 61 - local response templates use actual feedback details for every existing type and status
+  ---
+  duration_ms: 7.0104
+  type: 'test'
+  ...
+# Subtest: approval validates methods, final responses, actual resolutions and closure reasons
+ok 62 - approval validates methods, final responses, actual resolutions and closure reasons
+  ---
+  duration_ms: 2.6518
+  type: 'test'
+  ...
+# Subtest: private support tickets, existing notifications and browser communication with real MySQL
+ok 63 - private support tickets, existing notifications and browser communication with real MySQL # SKIP
+  ---
+  duration_ms: 2.3409
+  type: 'test'
+  ...
+# Subtest: transparency publication, privacy, metrics and browser workflow with isolated MySQL
+ok 64 - transparency publication, privacy, metrics and browser workflow with isolated MySQL # SKIP
+  ---
+  duration_ms: 2.2281
+  type: 'test'
+  ...
+# Subtest: monthly reporting uses Philippine month boundaries and rejects invalid periods
+ok 65 - monthly reporting uses Philippine month boundaries and rejects invalid periods
+  ---
+  duration_ms: 33.6507
+  type: 'test'
+  ...
+# Subtest: publication requires a genuine date, next steps and accessible evidence description
+ok 66 - publication requires a genuine date, next steps and accessible evidence description
+  ---
+  duration_ms: 2.6986
+  type: 'test'
+  ...
+# Subtest: anonymous and student requests cannot administer reports or preview private evidence
+ok 67 - anonymous and student requests cannot administer reports or preview private evidence
+  ---
+  duration_ms: 622.6673
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 59
+# fail 0
+# cancelled 0
+# skipped 8
+# todo 0
+# duration_ms 13617.116
+# start of coverage report
+# -------------------------------------------------------------------------------------------------------------------------------------
+# file                     | line % | branch % | funcs % | uncovered lines
+# -------------------------------------------------------------------------------------------------------------------------------------
+# src                      |        |          |         | 
+#  app.js                  |  98.21 |    71.19 |   85.71 | 68-69
+#  config                  |        |          |         | 
+#   db.js                  |  80.77 |    16.67 |    0.00 | 17-18 22-24
+#   env.js                 | 100.00 |    52.73 |  100.00 | 
+#   passport.js            | 100.00 |    76.92 |  100.00 | 
+#  middleware              |        |          |         | 
+#   auth.js                | 100.00 |   100.00 |  100.00 | 
+#   csrf.js                | 100.00 |   100.00 |  100.00 | 
+#  models                  |        |          |         | 
+#   comment-moderation.js  |   8.24 |   100.00 |    0.00 | 9-11 17-169
+#   emergencies.js         |  15.18 |   100.00 |    8.33 | 5-8 10-12 14-17 19-22 24-32 34-40 42-49 51-64 66-81 83-92 94-109
+#   support.js             |   5.37 |   100.00 |    0.00 | 7-8 10-148
+#   transparency.js        |  14.96 |   100.00 |    7.69 | 8-11 13-17 19-21 23-60 62-74 76-85 87-99 101-114 116-119 121-124
+#  routes                  |        |          |         | 
+#   account.js             |  93.22 |    96.00 |  100.00 | 31-34
+#   affiliation.js         |  56.41 |    83.33 |   33.33 | 9 12-16 19-27 34-35
+#   auth.js                |  76.80 |    74.19 |   65.71 | 67-70 75-79 82-83 92-95 100-103 114-116 118 123-124 128-138 142-144 149-151
+#   email-notifications.js |  73.68 |   100.00 |   25.00 | 9-10 13-15
+#   emergencies.js         |  77.19 |    83.33 |   64.29 | 31 34-37 40-43 48 51-53
+#   notifications.js       |  69.23 |   100.00 |   16.67 | 5-6 11 14 17-18 21-22
+#   pages.js               |  94.69 |    71.65 |   79.07 | 87-88 122-123 126-127 146-148 197 214-215
+#   support.js             |  63.49 |   100.00 |   17.65 | 21 24-27 30-34 37-38 42-44 48-51 56-59
+#   transparency.js        |  48.84 |    80.00 |   18.75 | 18-21 26 29 32-34 37-39 41-50 54-66 70 73-78 81-82
+#  services                |        |          |         | 
+#   account-security.js    |  11.67 |    66.67 |   20.00 | 7-59
+#   affiliation.js         |  96.55 |    64.00 |  100.00 | 17
+#   comment-filter.js      | 100.00 |    90.48 |  100.00 | 
+#   email-worker.js        | 100.00 |    71.43 |   71.43 | 
+#   feedback-email.js      | 100.00 |    67.31 |  100.00 | 
+#   feedback-status.js     |  21.88 |   100.00 |   50.00 | 6-11 20-63
+#   google-identity.js     | 100.00 |   100.00 |  100.00 | 
+#   passwords.js           |  80.39 |    70.00 |   75.00 | 30-32 37-39 43-45 50
+#   professor.js           | 100.00 |    72.73 |  100.00 | 
+#   responseTemplates.js   | 100.00 |    94.44 |  100.00 | 
+#   transparency.js        | 100.00 |    80.65 |  100.00 | 
+#   uploads.js             |  92.42 |    76.79 |   91.67 | 35-38 103-104 114 128-130
+#  utils                   |        |          |         | 
+#   constants.js           | 100.00 |   100.00 |  100.00 | 
+#   emergency.js           | 100.00 |   100.00 |  100.00 | 
+#   validation.js          | 100.00 |    93.75 |  100.00 | 
+# -------------------------------------------------------------------------------------------------------------------------------------
+# all files                |  64.19 |    77.82 |   62.24 | 
+# -------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report

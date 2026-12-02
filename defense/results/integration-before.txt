@@ -1,0 +1,931 @@
+TAP version 13
+# Subtest: account information is authenticated and profile updates cannot change email, role, or another user
+ok 1 - account information is authenticated and profile updates cannot change email, role, or another user
+  ---
+  duration_ms: 1043.616
+  type: 'test'
+  ...
+# Subtest: profile photos validate image bytes, resize safely, load only while referenced, and can be replaced and removed
+ok 2 - profile photos validate image bytes, resize safely, load only while referenced, and can be replaced and removed
+  ---
+  duration_ms: 363.7156
+  type: 'test'
+  ...
+# Subtest: a failed profile database update does not leave an uploaded photo behind
+ok 3 - a failed profile database update does not leave an uploaded photo behind
+  ---
+  duration_ms: 53.815
+  type: 'test'
+  ...
+# Subtest: affiliation authentication, preservation and authorization with real MySQL
+    # Subtest: additive migration is repeatable and preserves every existing account field
+    ok 1 - additive migration is repeatable and preserves every existing account field
+      ---
+      duration_ms: 513.8913
+      type: 'test'
+      ...
+    # Subtest: verified CSPC Google users choose once; invalid choices, CSRF bypass and role escalation fail
+    ok 2 - verified CSPC Google users choose once; invalid choices, CSRF bypass and role escalation fail
+      ---
+      duration_ms: 729.045
+      type: 'test'
+      ...
+    # Subtest: CSPC email OTP activates, signs in and requires the same profile choice
+    ok 3 - CSPC email OTP activates, signs in and requires the same profile choice
+      ---
+      duration_ms: 605.0232
+      type: 'test'
+      ...
+    # Subtest: Gmail, Yahoo, Outlook, other domains and lookalike domains become Visitors through Google and OTP
+    ok 4 - Gmail, Yahoo, Outlook, other domains and lookalike domains become Visitors through Google and OTP
+      ---
+      duration_ms: 1430.8444
+      type: 'test'
+      ...
+    # Subtest: unverified identities cannot assign affiliation, including legacy accounts
+    ok 5 - unverified identities cannot assign affiliation, including legacy accounts
+      ---
+      duration_ms: 301.1611
+      type: 'test'
+      ...
+    # Subtest: existing administrators keep permissions and credentials; affiliation never promotes a new Google account
+    ok 6 - existing administrators keep permissions and credentials; affiliation never promotes a new Google account
+      ---
+      duration_ms: 287.2694
+      type: 'test'
+      ...
+    # Subtest: existing verified external accounts become Visitors without changing their password or account
+    ok 7 - existing verified external accounts become Visitors without changing their password or account
+      ---
+      duration_ms: 254.0815
+      type: 'test'
+      ...
+    # Subtest: concurrent selections save once and existing valid affiliations are retained
+    ok 8 - concurrent selections save once and existing valid affiliations are retained
+      ---
+      duration_ms: 29.2643
+      type: 'test'
+      ...
+    # Subtest: a newly verified Google email reclassifies the same account and invalidates old session and recovery proofs
+    ok 9 - a newly verified Google email reclassifies the same account and invalidates old session and recovery proofs
+      ---
+      duration_ms: 130.5378
+      type: 'test'
+      ...
+    # Subtest: admin affiliation filtering uses accurate combined counts and public DTOs omit the field
+    ok 10 - admin affiliation filtering uses accurate combined counts and public DTOs omit the field
+      ---
+      duration_ms: 94.0975
+      type: 'test'
+      ...
+    1..10
+ok 4 - affiliation authentication, preservation and authorization with real MySQL
+  ---
+  duration_ms: 5550.1159
+  type: 'test'
+  ...
+# Subtest: institutional affiliation uses exact case-insensitive configured domains
+ok 5 - institutional affiliation uses exact case-insensitive configured domains
+  ---
+  duration_ms: 1.1663
+  type: 'test'
+  ...
+# Subtest: profile completion requires verified ownership and a saved affiliation for the current email
+ok 6 - profile completion requires verified ownership and a saved affiliation for the current email
+  ---
+  duration_ms: 0.2619
+  type: 'test'
+  ...
+# Subtest: email sign-up stages a bcrypt password and requires OTP activation before creating an account
+ok 7 - email sign-up stages a bcrypt password and requires OTP activation before creating an account
+  ---
+  duration_ms: 1399.2343
+  type: 'test'
+  ...
+# Subtest: password changes validate the current password, show one error, and replace the old credential
+ok 8 - password changes validate the current password, show one error, and replace the old credential
+  ---
+  duration_ms: 2563.1244
+  type: 'test'
+  ...
+# Subtest: password sign-in preserves provisioned roles and requires the server allowlist
+ok 9 - password sign-in preserves provisioned roles and requires the server allowlist
+  ---
+  duration_ms: 2705.6506
+  type: 'test'
+  ...
+# Subtest: initial administrator password change is required before accessing app routes
+ok 10 - initial administrator password change is required before accessing app routes
+  ---
+  duration_ms: 1175.0381
+  type: 'test'
+  ...
+# Subtest: removing admin access from an existing session also updates model authorization
+ok 11 - removing admin access from an existing session also updates model authorization
+  ---
+  duration_ms: 978.9527
+  type: 'test'
+  ...
+# Subtest: Google-only users can add an email password without an existing password
+ok 12 - Google-only users can add an email password without an existing password
+  ---
+  duration_ms: 1113.0825
+  type: 'test'
+  ...
+# Subtest: unsupported or empty bodies are rejected by form validation without server errors
+ok 13 - unsupported or empty bodies are rejected by form validation without server errors
+  ---
+  duration_ms: 740.7153
+  type: 'test'
+  ...
+# Subtest: English and Filipino signals match boundaries, case, accents, leetspeak and simple disguises
+ok 14 - English and Filipino signals match boundaries, case, accents, leetspeak and simple disguises
+  ---
+  duration_ms: 57.3695
+  type: 'test'
+  ...
+# Subtest: spam and link heuristics prioritize review without hiding all links
+ok 15 - spam and link heuristics prioritize review without hiding all links
+  ---
+  duration_ms: 36.7172
+  type: 'test'
+  ...
+# Subtest: comment screening, reports, audited decisions and edits in an owned temporary database
+    # Subtest: clean comments publish, profanity and suspicious links queue privately, counts exclude pending
+    ok 1 - clean comments publish, profanity and suspicious links queue privately, counts exclude pending
+      ---
+      duration_ms: 348.0116
+      type: 'test'
+      ...
+    # Subtest: approvals, removals and restoration preserve text and history and reject repeated/stale actions
+    ok 2 - approvals, removals and restoration preserve text and history and reject repeated/stale actions
+      ---
+      duration_ms: 136.9442
+      type: 'test'
+      ...
+    # Subtest: student reports queue visible comments, deduplicate per student and preserve report details
+    ok 3 - student reports queue visible comments, deduplicate per student and preserve report details
+      ---
+      duration_ms: 114.6338
+      type: 'test'
+      ...
+    # Subtest: edits rescan, preserve previous text, stay pending until review and cannot bypass removals
+    ok 4 - edits rescan, preserve previous text, stay pending until review and cannot bypass removals
+      ---
+      duration_ms: 65.4813
+      type: 'test'
+      ...
+    # Subtest: repeated comments are reviewed, while retried submissions do not create duplicates
+    ok 5 - repeated comments are reviewed, while retried submissions do not create duplicates
+      ---
+      duration_ms: 17.505
+      type: 'test'
+      ...
+    # Subtest: an audit failure rolls back the edit or moderation decision without losing text
+    ok 6 - an audit failure rolls back the edit or moderation decision without losing text
+      ---
+      duration_ms: 40.4156
+      type: 'test'
+      ...
+    # Subtest: the migration preserves legacy visibility and snapshots old text on its first edit
+    not ok 7 - the migration preserves legacy visibility and snapshots old text on its first edit
+      ---
+      duration_ms: 14.1107
+      type: 'test'
+      location: 'C:\\Users\\Sam\\Desktop\\CSPConnect\\tests\\comment-moderation-database.test.js:118:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'REFEzRENCES feedback_comments(id) ON DELETE CASCADE,
+          FOREIGN KEY (reviewed_...' at line 9
+      code: 'ER_PARSE_ERROR'
+      stack: |-
+        Object.migrate (C:\Users\Sam\Desktop\CSPConnect\scripts\migrate-comment-moderation.js:7:97)
+        async TestContext.<anonymous> (C:\Users\Sam\Desktop\CSPConnect\tests\comment-moderation-database.test.js:122:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (C:\Users\Sam\Desktop\CSPConnect\tests\comment-moderation-database.test.js:118:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: queue tabs, search, pagination and public counts agree with saved visibility
+    ok 8 - queue tabs, search, pagination and public counts agree with saved visibility
+      ---
+      duration_ms: 214.1312
+      type: 'test'
+      ...
+    # Subtest: browser supports private pending edits, reporting, confirmation, review tabs and mobile layouts
+    ok 9 - browser supports private pending edits, reporting, confirmation, review tabs and mobile layouts
+      ---
+      duration_ms: 7956.3909
+      type: 'test'
+      ...
+    # Subtest: report rate limiting and server-side identity checks prevent report flooding
+    ok 10 - report rate limiting and server-side identity checks prevent report flooding
+      ---
+      duration_ms: 110.7259
+      type: 'test'
+      ...
+    1..10
+not ok 16 - comment screening, reports, audited decisions and edits in an owned temporary database
+  ---
+  duration_ms: 10515.9896
+  type: 'test'
+  location: 'C:\\Users\\Sam\\Desktop\\CSPConnect\\tests\\comment-moderation-database.test.js:11:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: real MariaDB integration in a newly created, owned temporary database
+    # Subtest: fresh schema, Google account upsert, foreign keys, and actual empty statistics
+    ok 1 - fresh schema, Google account upsert, foreign keys, and actual empty statistics
+      ---
+      duration_ms: 23.5948
+      type: 'test'
+      ...
+    # Subtest: profile changes persist through Google sign-in and preserve account ownership
+    ok 2 - profile changes persist through Google sign-in and preserve account ownership
+      ---
+      duration_ms: 18.7968
+      type: 'test'
+      ...
+    # Subtest: password role synchronization updates only the specified account
+    ok 3 - password role synchronization updates only the specified account
+      ---
+      duration_ms: 211.8094
+      type: 'test'
+      ...
+    # Subtest: submission atomically generates unique references and enforces student/category validation
+    ok 4 - submission atomically generates unique references and enforces student/category validation
+      ---
+      duration_ms: 61.5478
+      type: 'test'
+      ...
+    # Subtest: private IDOR boundaries and anonymous public DTO allowlist
+    ok 5 - private IDOR boundaries and anonymous public DTO allowlist
+      ---
+      duration_ms: 22.5442
+      type: 'test'
+      ...
+    # Subtest: official status history and responses remain private and require admin
+    ok 6 - official status history and responses remain private and require admin
+      ---
+      duration_ms: 68.4596
+      type: 'test'
+      ...
+    # Subtest: real reactions switch/remove with UNIQUE constraint and session-independent ownership
+    ok 7 - real reactions switch/remove with UNIQUE constraint and session-independent ownership
+      ---
+      duration_ms: 39.3881
+      type: 'test'
+      ...
+    # Subtest: comments store literal text, validate Unicode limits, order and hide/restore
+    ok 8 - comments store literal text, validate Unicode limits, order and hide/restore
+      ---
+      duration_ms: 139.1949
+      type: 'test'
+      ...
+    # Subtest: actual HTTP rendering with real DB enforces privacy and escapes XSS
+    ok 9 - actual HTTP rendering with real DB enforces privacy and escapes XSS
+      ---
+      duration_ms: 551.928
+      type: 'test'
+      ...
+    # Subtest: search literals, filters, bounded pagination, and analytics use real rows
+    ok 10 - search literals, filters, bounded pagination, and analytics use real rows
+      ---
+      duration_ms: 249.4858
+      type: 'test'
+      ...
+    # Subtest: community ranking uses active reaction dates, submission dates, filters and persisted viewer selections
+    ok 11 - community ranking uses active reaction dates, submission dates, filters and persisted viewer selections
+      ---
+      duration_ms: 251.0333
+      type: 'test'
+      ...
+    # Subtest: every existing category combines with every community sort, filters, counts and pagination
+    ok 12 - every existing category combines with every community sort, filters, counts and pagination
+      ---
+      duration_ms: 3424.7544
+      type: 'test'
+      ...
+    # Subtest: unpublication retains feedback and blocks all community interactions
+    ok 13 - unpublication retains feedback and blocks all community interactions
+      ---
+      duration_ms: 22.3021
+      type: 'test'
+      ...
+    # Subtest: submission notifications persist, deduplicate admin actions, isolate owners and require CSRF to read
+    ok 14 - submission notifications persist, deduplicate admin actions, isolate owners and require CSRF to read
+      ---
+      duration_ms: 241.6939
+      type: 'test'
+      ...
+    # Subtest: MySQL sessions persist across adapters, touch, expire, and destroy
+    ok 15 - MySQL sessions persist across adapters, touch, expire, and destroy
+      ---
+      duration_ms: 12.7789
+      type: 'test'
+      ...
+    1..15
+ok 17 - real MariaDB integration in a newly created, owned temporary database
+  ---
+  duration_ms: 6990.8369
+  type: 'test'
+  ...
+# Subtest: health checks report database availability without creating sessions or exposing errors
+ok 18 - health checks report database availability without creating sessions or exposing errors
+  ---
+  duration_ms: 247.9058
+  type: 'test'
+  ...
+# Subtest: production rejects insecure origins and incomplete storage configuration
+ok 19 - production rejects insecure origins and incomplete storage configuration
+  ---
+  duration_ms: 1.7362
+  type: 'test'
+  ...
+# Subtest: production login sets secure cookies behind Render while local HTTP still works
+ok 20 - production login sets secure cookies behind Render while local HTTP still works
+  ---
+  duration_ms: 61.8798
+  type: 'test'
+  ...
+# Subtest: Cloudinary attachments preserve ownership and publication checks without exposing signed URLs
+ok 21 - Cloudinary attachments preserve ownership and publication checks without exposing signed URLs
+  ---
+  duration_ms: 138.5177
+  type: 'test'
+  ...
+# Subtest: Cloudinary profile photos resize, remain protected, and are removed after failed saves
+ok 22 - Cloudinary profile photos resize, remain protected, and are removed after failed saves
+  ---
+  duration_ms: 148.5215
+  type: 'test'
+  ...
+# Subtest: Cloudinary failures never silently save uploads to ephemeral disk
+ok 23 - Cloudinary failures never silently save uploads to ephemeral disk
+  ---
+  duration_ms: 10.4035
+  type: 'test'
+  ...
+# Subtest: feedback emails: real database transactions, local SMTP, retries, privacy, and browser workflows
+    # Subtest: status update queues once, repeated saves and request-key replay do not duplicate
+    ok 1 - status update queues once, repeated saves and request-key replay do not duplicate
+      ---
+      duration_ms: 93.0261
+      type: 'test'
+      ...
+    # Subtest: removed feedback statuses are refused and closure queues automatically
+    ok 2 - removed feedback statuses are refused and closure queues automatically
+      ---
+      duration_ms: 129.1632
+      type: 'test'
+      ...
+    # Subtest: actual local SMTP handoff includes multipart HTML/text and records acceptance
+    ok 3 - actual local SMTP handoff includes multipart HTML/text and records acceptance
+      ---
+      duration_ms: 528.6374
+      type: 'test'
+      ...
+    # Subtest: approved responses and action details stay private; all statuses queue concise email updates
+    ok 4 - approved responses and action details stay private; all statuses queue concise email updates
+      ---
+      duration_ms: 1386.5497
+      type: 'test'
+      ...
+    # Subtest: response-only updates notify once, repeat saves are harmless, and invalid responses do not commit
+    ok 5 - response-only updates notify once, repeat saves are harmless, and invalid responses do not commit
+      ---
+      duration_ms: 223.1286
+      type: 'test'
+      ...
+    # Subtest: status and outbox roll back together if creating the notification fails
+    ok 6 - status and outbox roll back together if creating the notification fails
+      ---
+      duration_ms: 33.1327
+      type: 'test'
+      ...
+    # Subtest: temporary SMTP outage queues retry and preserves committed status
+    ok 7 - temporary SMTP outage queues retry and preserves committed status
+      ---
+      duration_ms: 339.5007
+      type: 'test'
+      ...
+    # Subtest: invalid recipient does not roll back status and can be retried after account correction
+    ok 8 - invalid recipient does not roll back status and can be retried after account correction
+      ---
+      duration_ms: 194.4261
+      type: 'test'
+      ...
+    # Subtest: worker claims are exclusive, expired sends require confirmation, and manual retries are audited
+    ok 9 - worker claims are exclusive, expired sends require confirmation, and manual retries are audited
+      ---
+      duration_ms: 288.5342
+      type: 'test'
+      ...
+    # Subtest: missing recipient preserves the change and temporary retries stop after five attempts
+    ok 10 - missing recipient preserves the change and temporary retries stop after five attempts
+      ---
+      duration_ms: 108.7885
+      type: 'test'
+      ...
+    # Subtest: private email link returns to the owning feedback after sign-in
+    ok 11 - private email link returns to the owning feedback after sign-in
+      ---
+      duration_ms: 276.2497
+      type: 'test'
+      ...
+    # Subtest: email notifications do not subscribe to emergency status changes
+    ok 12 - email notifications do not subscribe to emergency status changes
+      ---
+      duration_ms: 26.2523
+      type: 'test'
+      ...
+    # Subtest: browser previews and edits templates, protects edits, requires approval and renders concise email on mobile
+    ok 13 - browser previews and edits templates, protects edits, requires approval and renders concise email on mobile
+      ---
+      duration_ms: 5422.7825
+      type: 'test'
+      ...
+    # Subtest: all statuses and delivery methods preserve approved history and queue only selected notifications
+    ok 14 - all statuses and delivery methods preserve approved history and queue only selected notifications
+      ---
+      duration_ms: 1548.418
+      type: 'test'
+      ...
+    # Subtest: unapproved, incomplete and malformed updates create neither history nor notifications
+    ok 15 - unapproved, incomplete and malformed updates create neither history nor notifications
+      ---
+      duration_ms: 215.4409
+      type: 'test'
+      ...
+    # Subtest: legacy status migration retains records, explanations and queued notifications and is repeatable
+    ok 16 - legacy status migration retains records, explanations and queued notifications and is repeatable
+      ---
+      duration_ms: 507.1472
+      type: 'test'
+      ...
+    1..16
+ok 24 - feedback emails: real database transactions, local SMTP, retries, privacy, and browser workflows
+  ---
+  duration_ms: 13276.4501
+  type: 'test'
+  ...
+# Subtest: email templates contain text/HTML alternatives, escaped content, secure links, and appreciation
+ok 25 - email templates contain text/HTML alternatives, escaped content, secure links, and appreciation
+  ---
+  duration_ms: 10.7964
+  type: 'test'
+  ...
+# Subtest: recipient validation and safe SMTP configuration
+ok 26 - recipient validation and safe SMTP configuration
+  ---
+  duration_ms: 0.3571
+  type: 'test'
+  ...
+# Subtest: worker distinguishes temporary SMTP failure, permanent rejection, and ambiguous handoff
+ok 27 - worker distinguishes temporary SMTP failure, permanent rejection, and ambiguous handoff
+  ---
+  duration_ms: 0.3215
+  type: 'test'
+  ...
+# Subtest: disabled worker does not claim queued emails; an accepted message is not labeled delivered
+ok 28 - disabled worker does not claim queued emails; an accepted message is not labeled delivered
+  ---
+  duration_ms: 2.3077
+  type: 'test'
+  ...
+# Subtest: emergency real database, authenticated Socket.IO, recovery, browser audio and mobile flow
+    # Subtest: atomic submission, idempotency, audit log, ownership, notifications after save
+    ok 1 - atomic submission, idempotency, audit log, ownership, notifications after save
+      ---
+      duration_ms: 83.8221
+      type: 'test'
+      ...
+    # Subtest: concurrent emergencies, status sequencing, acknowledgment and student live status
+    ok 2 - concurrent emergencies, status sequencing, acknowledgment and student live status
+      ---
+      duration_ms: 62.6453
+      type: 'test'
+      ...
+    # Subtest: reconnect database recovery, handshake rejection, and revoked existing socket
+    ok 3 - reconnect database recovery, handshake rejection, and revoked existing socket
+      ---
+      duration_ms: 122.2983
+      type: 'test'
+      ...
+    # Subtest: durable escalation, settings audit and configuration fallback
+    ok 4 - durable escalation, settings audit and configuration fallback
+      ---
+      duration_ms: 27.1485
+      type: 'test'
+      ...
+    # Subtest: Respond action atomically acknowledges and starts response, is idempotent, and enforces role/CSRF
+    ok 5 - Respond action atomically acknowledges and starts response, is idempotent, and enforces role/CSRF
+      ---
+      duration_ms: 54.008
+      type: 'test'
+      ...
+    # Subtest: database anti-spam persists beyond HTTP limiter and rejects sixth submission
+    ok 6 - database anti-spam persists beyond HTTP limiter and rejects sixth submission
+      ---
+      duration_ms: 19.4897
+      type: 'test'
+      ...
+    # Subtest: browser live popup, audio, independent acknowledgment, offline recovery, mobile form and tel link
+    ok 7 - browser live popup, audio, independent acknowledgment, offline recovery, mobile form and tel link
+      ---
+      duration_ms: 10833.9931
+      type: 'test'
+      ...
+    # Subtest: security detail and account pages receive new popup alarms, including on mobile
+    ok 8 - security detail and account pages receive new popup alarms, including on mobile
+      ---
+      duration_ms: 1094.1843
+      type: 'test'
+      ...
+    # Subtest: migration is repeatable and preserves reports
+    ok 9 - migration is repeatable and preserves reports
+      ---
+      duration_ms: 35.7781
+      type: 'test'
+      ...
+    1..9
+ok 29 - emergency real database, authenticated Socket.IO, recovery, browser audio and mobile flow
+  ---
+  duration_ms: 14095.763
+  type: 'test'
+  ...
+# Subtest: emergency validation, contact configuration, and role allowlists
+ok 30 - emergency validation, contact configuration, and role allowlists
+  ---
+  duration_ms: 2.5152
+  type: 'test'
+  ...
+# Emergency live delivery failed; saved report remains available: Error
+# Subtest: emergency HTTP pages, role denial, CSRF, and saved submission surviving live-delivery failure
+ok 31 - emergency HTTP pages, role denial, CSRF, and saved submission surviving live-delivery failure
+  ---
+  duration_ms: 439.5919
+  type: 'test'
+  ...
+# Subtest: hosted setup requires an explicit matching target and refuses existing tables or views
+ok 32 - hosted setup requires an explicit matching target and refuses existing tables or views
+  ---
+  duration_ms: 10.0768
+  type: 'test'
+  ...
+# Subtest: hosted setup imports the full fresh schema into a provider-assigned empty database
+ok 33 - hosted setup imports the full fresh schema into a provider-assigned empty database
+  ---
+  duration_ms: 4.0571
+  type: 'test'
+  ...
+# Subtest: login, security headers, and unauthenticated access
+ok 34 - login, security headers, and unauthenticated access
+  ---
+  duration_ms: 331.92
+  type: 'test'
+  ...
+# Subtest: OAuth authorization uses state and rejects missing or mismatched callback state without provider calls
+ok 35 - OAuth authorization uses state and rejects missing or mismatched callback state without provider calls
+  ---
+  duration_ms: 106.4122
+  type: 'test'
+  ...
+# Subtest: Google strategy rejects unverified identities, accepts external domains and forwards server allowlist only
+ok 36 - Google strategy rejects unverified identities, accepts external domains and forwards server allowlist only
+  ---
+  duration_ms: 1.8612
+  type: 'test'
+  ...
+# Subtest: server allowlist controls administration; stored role and browser IDs do not grant it
+ok 37 - server allowlist controls administration; stored role and browser IDs do not grant it
+  ---
+  duration_ms: 113.9062
+  type: 'test'
+  ...
+# Subtest: institutional classification does not restrict external-domain sessions
+ok 38 - institutional classification does not restrict external-domain sessions
+  ---
+  duration_ms: 26.0841
+  type: 'test'
+  ...
+# Subtest: private ownership and published-only community visibility
+ok 39 - private ownership and published-only community visibility
+  ---
+  duration_ms: 85.9232
+  type: 'test'
+  ...
+# Subtest: anonymous community HTML excludes identity and private responses
+ok 40 - anonymous community HTML excludes identity and private responses
+  ---
+  duration_ms: 42.8411
+  type: 'test'
+  ...
+# Subtest: CSRF rejects missing, malformed, and another-session tokens before mutations
+ok 41 - CSRF rejects missing, malformed, and another-session tokens before mutations
+  ---
+  duration_ms: 137.4953
+  type: 'test'
+  ...
+# Subtest: feedback, account, and category values escape hostile content in templates
+ok 42 - feedback, account, and category values escape hostile content in templates
+  ---
+  duration_ms: 112.3284
+  type: 'test'
+  ...
+# Subtest: feedback validates on server, records authenticated owner, and remains private
+ok 43 - feedback validates on server, records authenticated owner, and remains private
+  ---
+  duration_ms: 152.5272
+  type: 'test'
+  ...
+# Subtest: image uploads reject invalid type, extension, bytes, mismatch, and excessive size
+ok 44 - image uploads reject invalid type, extension, bytes, mismatch, and excessive size
+  ---
+  duration_ms: 169.0389
+  type: 'test'
+  ...
+# Subtest: form byte limits accept valid multilingual text while character validation still enforces bounds
+ok 45 - form byte limits accept valid multilingual text while character validation still enforces bounds
+  ---
+  duration_ms: 74.8871
+  type: 'test'
+  ...
+# Subtest: valid image is normalized, privately accessible, and never served by static uploads
+ok 46 - valid image is normalized, privately accessible, and never served by static uploads
+  ---
+  duration_ms: 93.9276
+  type: 'test'
+  ...
+# Subtest: reactions use session identity and support switching/removal on published feedback only
+ok 47 - reactions use session identity and support switching/removal on published feedback only
+  ---
+  duration_ms: 112.1596
+  type: 'test'
+  ...
+# Subtest: JSON reactions return saved counts, toggle and switch, and keep student/CSRF/publication checks
+ok 48 - JSON reactions return saved counts, toggle and switch, and keep student/CSRF/publication checks
+  ---
+  duration_ms: 202.3891
+  type: 'test'
+  ...
+# Subtest: community sorting retains filters and pagination, falls back safely, and supplies admin support tables
+ok 49 - community sorting retains filters and pagination, falls back safely, and supplies admin support tables
+  ---
+  duration_ms: 97.7082
+  type: 'test'
+  ...
+# Subtest: comments validate codepoint length, trim whitespace, escape content, and honor moderation
+ok 50 - comments validate codepoint length, trim whitespace, escape content, and honor moderation
+  ---
+  duration_ms: 110.0228
+  type: 'test'
+  ...
+# Subtest: admin status history, official response, publication, and input validation
+ok 51 - admin status history, official response, publication, and input validation
+  ---
+  duration_ms: 154.2916
+  type: 'test'
+  ...
+# Subtest: search/filter/page inputs are bounded, scoped and escaped in EJS
+ok 52 - search/filter/page inputs are bounded, scoped and escaped in EJS
+  ---
+  duration_ms: 33.3857
+  type: 'test'
+  ...
+# Subtest: Professor returns friendly missing-key/error messages and never exposes the key
+ok 53 - Professor returns friendly missing-key/error messages and never exposes the key
+  ---
+  duration_ms: 24.2555
+  type: 'test'
+  ...
+# Subtest: logout destroys authenticated session and requires CSRF
+ok 54 - logout destroys authenticated session and requires CSRF
+  ---
+  duration_ms: 25.4483
+  type: 'test'
+  ...
+# Subtest: six-digit activation and explicit Google linking with real database and local SMTP
+    # Subtest: migration preserves Google IDs, passwords, feedback and publication state and is repeatable
+    ok 1 - migration preserves Google IDs, passwords, feedback and publication state and is repeatable
+      ---
+      duration_ms: 35.7157
+      type: 'test'
+      ...
+    # Subtest: existing active password accounts keep their login without new OTP or approval requirements
+    ok 2 - existing active password accounts keep their login without new OTP or approval requirements
+      ---
+      duration_ms: 310.962
+      type: 'test'
+      ...
+    # Subtest: regular signup sends a six-digit email and remains inactive until the code is verified
+    ok 3 - regular signup sends a six-digit email and remains inactive until the code is verified
+      ---
+      duration_ms: 971.6518
+      type: 'test'
+      ...
+    # Subtest: five wrong attempts lock the code, resend waits sixty seconds, and a new code replaces the old one
+    ok 4 - five wrong attempts lock the code, resend waits sixty seconds, and a new code replaces the old one
+      ---
+      duration_ms: 774.8638
+      type: 'test'
+      ...
+    # Subtest: five-minute expiry is enforced by the database and pending signups cannot reserve duplicate users
+    ok 5 - five-minute expiry is enforced by the database and pending signups cannot reserve duplicate users
+      ---
+      duration_ms: 459.2309
+      type: 'test'
+      ...
+    # Subtest: new and returning Google identities enter the dashboard without verification codes or approval gates
+    ok 6 - new and returning Google identities enter the dashboard without verification codes or approval gates
+      ---
+      duration_ms: 76.2715
+      type: 'test'
+      ...
+    # Subtest: an email match requires explicit password confirmation before linking and retains one account and its history
+    ok 7 - an email match requires explicit password confirmation before linking and retains one account and its history
+      ---
+      duration_ms: 539.5935
+      type: 'test'
+      ...
+# Verification email unavailable: ECONNREFUSED
+    # Subtest: SMTP failure does not activate an account or expose the verification code
+    ok 8 - SMTP failure does not activate an account or expose the verification code
+      ---
+      duration_ms: 316.9301
+      type: 'test'
+      ...
+    # Subtest: legacy scrypt email sign-in is upgraded only after OTP ownership proof
+    ok 9 - legacy scrypt email sign-in is upgraded only after OTP ownership proof
+      ---
+      duration_ms: 695.2022
+      type: 'test'
+      ...
+    # Subtest: concurrent bad guesses cannot exceed the five-attempt budget or activate an account
+    ok 10 - concurrent bad guesses cannot exceed the five-attempt budget or activate an account
+      ---
+      duration_ms: 32.4202
+      type: 'test'
+      ...
+    # Subtest: Google linking proof expires and cannot be used from another browser session
+    ok 11 - Google linking proof expires and cannot be used from another browser session
+      ---
+      duration_ms: 42.364
+      type: 'test'
+      ...
+    1..11
+ok 55 - six-digit activation and explicit Google linking with real database and local SMTP
+  ---
+  duration_ms: 5935.2451
+  type: 'test'
+  ...
+# Subtest: Google verification checks the signed token, issuer, audience, expiry and verified-email claim
+ok 56 - Google verification checks the signed token, issuer, audience, expiry and verified-email claim
+  ---
+  duration_ms: 224.8023
+  type: 'test'
+  ...
+# Subtest: new passwords use bcrypt without silently truncating multibyte passwords; legacy scrypt still verifies
+ok 57 - new passwords use bcrypt without silently truncating multibyte passwords; legacy scrypt still verifies
+  ---
+  duration_ms: 897.2892
+  type: 'test'
+  ...
+# Subtest: local response templates use actual feedback details for every existing type and status
+ok 58 - local response templates use actual feedback details for every existing type and status
+  ---
+  duration_ms: 2.5298
+  type: 'test'
+  ...
+# Subtest: approval validates methods, final responses, actual resolutions and closure reasons
+ok 59 - approval validates methods, final responses, actual resolutions and closure reasons
+  ---
+  duration_ms: 2.2567
+  type: 'test'
+  ...
+# Subtest: private support tickets, existing notifications and browser communication with real MySQL
+    # Subtest: migration extends the old notification schema safely and is repeatable with existing notifications
+    ok 1 - migration extends the old notification schema safely and is repeatable with existing notifications
+      ---
+      duration_ms: 821.9985
+      type: 'test'
+      ...
+    # Subtest: login help exposes the exact mailto address without authentication or ticket creation
+    ok 2 - login help exposes the exact mailto address without authentication or ticket creation
+      ---
+      duration_ms: 113.2759
+      type: 'test'
+      ...
+    # Subtest: all four affiliations can submit; ownership and affiliation come from the server and admins are notified
+    ok 3 - all four affiliations can submit; ownership and affiliation come from the server and admins are notified
+      ---
+      duration_ms: 256.0921
+      type: 'test'
+      ...
+    # Subtest: authorization, ID tampering, CSRF and server length/category validation protect private conversations
+    ok 4 - authorization, ID tampering, CSRF and server length/category validation protect private conversations
+      ---
+      duration_ms: 282.3689
+      type: 'test'
+      ...
+    # Subtest: administrator replies, user replies and status changes notify the correct accounts and preserve all history
+    ok 5 - administrator replies, user replies and status changes notify the correct accounts and preserve all history
+      ---
+      duration_ms: 193.5487
+      type: 'test'
+      ...
+    # Subtest: duplicate and concurrent submissions/replies are idempotent; conflicting payloads and stale updates fail safely
+    ok 6 - duplicate and concurrent submissions/replies are idempotent; conflicting payloads and stale updates fail safely
+      ---
+      duration_ms: 39.7661
+      type: 'test'
+      ...
+    # Subtest: filters, sender and ticket searches, pagination and escaped output remain private
+    ok 7 - filters, sender and ticket searches, pagination and escaped output remain private
+      ---
+      duration_ms: 75.3474
+      type: 'test'
+      ...
+    # Subtest: new ticket rate limit is enforced without creating extra records
+    ok 8 - new ticket rate limit is enforced without creating extra records
+      ---
+      duration_ms: 84.4803
+      type: 'test'
+      ...
+    # Subtest: desktop and mobile browsers send, notify, reply, close, reopen and access public email help
+    ok 9 - desktop and mobile browsers send, notify, reply, close, reopen and access public email help
+      ---
+      duration_ms: 10778.0967
+      type: 'test'
+      ...
+    1..9
+ok 60 - private support tickets, existing notifications and browser communication with real MySQL
+  ---
+  duration_ms: 13902.7147
+  type: 'test'
+  ...
+# Subtest: transparency publication, privacy, metrics and browser workflow with isolated MySQL
+    # Subtest: fresh schema and repeatable migration preserve data; monthly cohort boundaries are correct
+    ok 1 - fresh schema and repeatable migration preserve data; monthly cohort boundaries are correct
+      ---
+      duration_ms: 88
+      type: 'test'
+      ...
+    # Subtest: drafts, evidence, private source IDs and titles are protected; publication is explicit
+    ok 2 - drafts, evidence, private source IDs and titles are protected; publication is explicit
+      ---
+      duration_ms: 197.4819
+      type: 'test'
+      ...
+    # Subtest: edits stay private until reviewed; concurrent edits fail and withdrawal hides evidence
+    ok 3 - edits stay private until reviewed; concurrent edits fail and withdrawal hides evidence
+      ---
+      duration_ms: 137.5152
+      type: 'test'
+      ...
+    # Subtest: filters, escaping, invalid images and required publication fields
+    ok 4 - filters, escaping, invalid images and required publication fields
+      ---
+      duration_ms: 76.5805
+      type: 'test'
+      ...
+    # Subtest: real browser creates, previews, publishes, reads, and filters reports on desktop and mobile
+    ok 5 - real browser creates, previews, publishes, reads, and filters reports on desktop and mobile
+      ---
+      duration_ms: 4118.3827
+      type: 'test'
+      ...
+    1..5
+ok 61 - transparency publication, privacy, metrics and browser workflow with isolated MySQL
+  ---
+  duration_ms: 5930.2413
+  type: 'test'
+  ...
+# Subtest: monthly reporting uses Philippine month boundaries and rejects invalid periods
+ok 62 - monthly reporting uses Philippine month boundaries and rejects invalid periods
+  ---
+  duration_ms: 22.3344
+  type: 'test'
+  ...
+# Subtest: publication requires a genuine date, next steps and accessible evidence description
+ok 63 - publication requires a genuine date, next steps and accessible evidence description
+  ---
+  duration_ms: 2.4422
+  type: 'test'
+  ...
+# Subtest: anonymous and student requests cannot administer reports or preview private evidence
+ok 64 - anonymous and student requests cannot administer reports or preview private evidence
+  ---
+  duration_ms: 321.7284
+  type: 'test'
+  ...
+1..64
+# tests 149
+# suites 0
+# pass 147
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101863.3141

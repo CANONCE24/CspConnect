@@ -1,0 +1,13 @@
+Passed: registration and authenticated student dashboards
+Passed: anonymous submission with real image, reference, and private ownership
+Passed: administrator first-login password requirement
+Passed: admin status, official response, publication, and owner tracking
+Passed: persistent owner notifications, live menu badge, read actions, privacy and mobile layout
+Passed: anonymous public display, reaction toggle/switch, and comments
+Passed: comment moderation and restoration
+Passed: category creation/availability and database-backed analytics
+Passed: profile name, photo upload and removal using actual database storage
+Passed: password change, logout, rejection of old password, and new-password login
+Passed: forgotten-password request, emailed token, mobile reset form and recovered login
+Passed: unpublication blocks public access and retains the private submission
+Passed: populated student/admin mobile pages and no uncaught browser errors

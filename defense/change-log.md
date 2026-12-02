@@ -1,0 +1,23 @@
+# CSPConnect — System Improvement Change Log
+
+Prepared for CCIT 106 Round 2 Final Project Defense.
+
+The following improvements were identified by the project owner and checked against the available implementation and evidence. They are presented as project improvements, not as invented quotations or requirements from the Round 1 panel. Exact implementation dates and individual commits are not assigned where they have not been established.
+
+| ID | Improvement | Implementation | Affected components | Evidence and verification | Status |
+|---|---|---|---|---|---|
+| CHG-001 | Implemented password hashing | Passwords are hashed using bcrypt with a cost factor of 12 before storage. Sign-in verifies the supplied password against the stored hash. Password changes and resets invalidate older sessions through the account's session version. Legacy scrypt verification remains supported for existing accounts. | `src/services/passwords.js`, `src/routes/auth.js`, `src/services/account-security.js`, `src/services/email-verification.js`, `src/models/store.js` | Authentication, password-change, recovery and database tests passed. See `results/unit.txt`, `results/integration.txt` and `results/workflow.txt`. The available evidence does not establish that the previous version stored plaintext passwords, so no such claim is made. | Implemented; tested locally |
+| CHG-002 | Improved the user interface | Refined the white-and-blue theme, navigation groups, typography, spacing, tables, forms and status indicators. Improved mobile layouts and introduced clearer analytics displays. Removed gradients and unnecessary decorative banners. | `public/css/design-system.css`, `public/css/app.css`, shared EJS partials, student/admin dashboards, community, account and transparency views | Browser and workflow tests passed. Current test screenshots are in `screenshots/`. Earlier redesign checks covered desktop, tablet and mobile widths. | Implemented locally; latest live UI not confirmed |
+| CHG-003 | Deployed the system on a custom domain | Made CSPConnect accessible through **https://cspcfeedbacksuggest.me** with HTTPS. The repository includes Render deployment configuration and environment-based settings. | `render.yaml`, `src/server.js`, `src/config/env.js`, `src/config/db.js`, production environment configuration | Public login and registration pages loaded, the TLS certificate validated, and unauthenticated protected-page requests led to sign-in. See `results/public-deployment.json` and `screenshots/deployed-login.png`. | Domain is live; exact deployed commit and latest local changes remain unverified |
+| CHG-004 | Added the Campus Transparency feature | Added a “You said, we did” reporting board. Administrators can create drafts, link related feedback, upload evidence photos with descriptions, preview reports, publish updates and withdraw reports while retaining revision history. Community members can view published reports, progress and monthly feedback totals. | `src/routes/transparency.js`, `src/models/transparency.js`, `src/services/transparency.js`, `views/transparency/`, `public/css/transparency.css`, `public/js/transparency.js`, transparency schema/migration and tests | Tests passed for publication, privacy, evidence access, invalid images, concurrent edits, filtering and desktop/mobile report workflows. See `tests/transparency-database.test.js` and `results/integration.txt`. | Implemented; tested locally; live feature verification pending |
+
+## Summary for the presentation
+
+We implemented password hashing to protect stored credentials, improved the interface across the application's user roles, deployed CSPConnect on a custom HTTPS domain, and added a Campus Transparency feature where administrators can publish actions and progress supported by evidence photos.
+
+## Traceability and limitations
+
+- The custom domain is verified live. This does not establish that every recent local improvement is already deployed. In the public check, `/healthz` returned 404 despite being implemented locally; see `deployment.md`.
+- Recent working-tree changes are uncommitted. Existing repository commits and source snapshot hashes are recorded in `git-references.md` and `inventory/source-hashes.json`. No commit or pull request link has been invented for these four items.
+- The user's Round 1 summary was “not much or no major problems.” These improvements should not be presented as specific panel criticisms unless actual panel feedback supports that attribution.
+- AI assistance and testing are disclosed in `ai-use.md`. Human acceptance review remains with the project team.

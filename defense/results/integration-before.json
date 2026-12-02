@@ -1,0 +1,19 @@
+{
+  "task": "integration",
+  "command": "node --test --test-concurrency=1 tests/account.test.js tests/affiliation-database.test.js tests/affiliation.test.js tests/auth.test.js tests/comment-filter.test.js tests/comment-moderation-database.test.js tests/database.test.js tests/deployment.test.js tests/email-database.test.js tests/email.test.js tests/emergency-database.test.js tests/emergency.test.js tests/hosted-setup.test.js tests/http.test.js tests/login-database.test.js tests/login.test.js tests/response-templates.test.js tests/support-database.test.js tests/transparency-database.test.js tests/transparency.test.js",
+  "started": "2026-12-01T23:34:36.468Z",
+  "finished": "2026-12-01T23:36:18.419Z",
+  "exitCode": 1,
+  "signal": null,
+  "counters": {
+    "tests": 149,
+    "suites": 0,
+    "pass": 147,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "log": "integration.txt",
+  "scope": "Disposable local databases; application records not modified"
+}

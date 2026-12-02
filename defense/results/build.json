@@ -1,0 +1,11 @@
+{
+  "task": "build",
+  "command": "node scripts/defense-build.js",
+  "started": "2026-12-02T00:17:54.426Z",
+  "finished": "2026-12-02T00:18:02.879Z",
+  "exitCode": 0,
+  "signal": null,
+  "counters": {},
+  "log": "build.txt",
+  "scope": "Local verification"
+}

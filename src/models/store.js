@@ -180,7 +180,7 @@ async function getUser(id) {
 async function updateProfile(userId, { name, avatarUrl }) {
   const displayName = textValue(name, 1, 200, 'Full name');
   if (avatarUrl !== undefined && avatarUrl !== null &&
-      (typeof avatarUrl !== 'string' || !/^\/avatars\/[a-f0-9-]+\.webp$/.test(avatarUrl))) fail('Invalid profile photo.');
+      (typeof avatarUrl !== 'string' || (!/^\/avatars\/[a-f0-9-]+\.webp$/.test(avatarUrl) && !/^https:\/\/res\.cloudinary\.com\//.test(avatarUrl)))) fail('Invalid profile photo.');
   const fields = avatarUrl === undefined ? 'name = ?' : 'name = ?, avatar_url = ?';
   const values = avatarUrl === undefined ? [displayName, idValue(userId)] : [displayName, avatarUrl, idValue(userId)];
   const [result] = await pool.execute(`UPDATE users SET ${fields} WHERE id = ?`, values);
@@ -355,13 +355,13 @@ async function detail(id, { userId = null, admin = false, publicOnly = false } =
   return { ...result, history, responses };
 }
 
-async function submit(userId, { type, categoryId, title, description, isAnonymous = false, attachmentPath = null, attachmentMime = null }) {
+async function submit(userId, { type, categoryId, title, description, isAnonymous = false, attachmentPath = null, attachmentMime = null, attachmentUrl = null }) {
   if (!TYPES.includes(type)) fail('Choose a valid feedback type.');
   const heading = textValue(title, 5, 150, 'Title');
   const body = textValue(description, 10, 10000, 'Description');
   const owner = idValue(userId);
   const category = idValue(categoryId);
-  if (attachmentPath !== null && (typeof attachmentPath !== 'string' || !/^[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(attachmentPath))) fail('Invalid image attachment.');
+  if (attachmentPath !== null && (typeof attachmentPath !== 'string' || (!/^[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(attachmentPath) && !/^cspconnect\//.test(attachmentPath)))) fail('Invalid image attachment.');
   if (attachmentPath !== null && !['image/jpeg', 'image/png', 'image/webp'].includes(attachmentMime)) fail('Invalid image attachment type.');
   return transaction(async connection => {
     await requireStudent(connection, owner);
@@ -369,8 +369,8 @@ async function submit(userId, { type, categoryId, title, description, isAnonymou
     if (!available.length) fail('Choose an active category.');
     const anonymous = isAnonymous === true || isAnonymous === 1 || isAnonymous === '1' || isAnonymous === 'on' ? 1 : 0;
     const [result] = await connection.execute(`INSERT INTO feedback
-      (user_id, category_id, type, title, description, is_anonymous, attachment_path, attachment_mime)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [owner, category, type, heading, body, anonymous, attachmentPath, attachmentPath ? attachmentMime : null]);
+      (user_id, category_id, type, title, description, is_anonymous, attachment_path, attachment_mime, attachment_url)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, [owner, category, type, heading, body, anonymous, attachmentPath, attachmentPath ? attachmentMime : null, attachmentUrl]);
     const year = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Manila', year: 'numeric' }).format(new Date());
     const reference = `FB-${year}-${String(result.insertId).padStart(5, '0')}`;
     await connection.execute('UPDATE feedback SET reference = ? WHERE id = ?', [reference, result.insertId]);
@@ -436,7 +436,7 @@ async function reactionFor(id, userId) {
 }
 
 async function attachmentForPublished(id) {
-  const [rows] = await pool.execute('SELECT attachment_path FROM feedback WHERE id = ? AND is_published = 1 AND attachment_path IS NOT NULL', [idValue(id)]);
+  const [rows] = await pool.execute('SELECT attachment_path, attachment_url FROM feedback WHERE id = ? AND is_published = 1 AND attachment_path IS NOT NULL', [idValue(id)]);
   return rows[0] || null;
 }
 

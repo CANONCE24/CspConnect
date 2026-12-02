@@ -16,6 +16,8 @@ On October 20, 2026, the local activity data was reset for the October 21 presen
 
 ## Requirements
 
+For hosted releases, use [the deployment preparation guide](docs/DEPLOYMENT.md) and the included `render.yaml`. `npm.cmd run check:deploy` validates production configuration and required tables without changing data.
+
 - Node.js 22 or newer and npm.
 - XAMPP with MySQL/MariaDB running locally on port 3306.
 - A Google OAuth web client for login.
@@ -105,6 +107,8 @@ Google sign-in validates the Google ID token on the backend and checks its verif
 A live login needs valid OAuth credentials and browser interaction. Isolated authenticated-route tests do not prove that Google's live consent/callback succeeds. See [the testing record](docs/TESTING.md) for actual verification status.
 
 ## Main workflow
+
+**Campus Transparency** adds a signed-in “You said. We acted.” board with monthly feedback totals, reviewed progress reports, evidence photos, and correction history. Administrators use **Manage Transparency** to save drafts, preview, publish, update, or withdraw reports, or start a report from an existing feedback detail page. Existing installations run `npm.cmd run db:migrate-transparency` and restart the app. See [the transparency workflow and verification notes](docs/TRANSPARENCY.md).
 
 Contact Admin provides private support tickets for students, faculty, staff and visitors. Users can send a message and follow the conversation; administrators manage the Contact Messages inbox, reply, and close or reopen tickets. Updates use the existing in-app notification menu. The login help page also offers direct email contact at `canoncesam76@gmail.com`. Existing installations run `npm.cmd run db:migrate-support`; see [the support implementation and verification notes](docs/CONTACT-ADMIN.md).
 

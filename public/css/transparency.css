@@ -1,0 +1,94 @@
+.transparency-page { max-width:1200px; margin:0 auto; font-size:16px; }
+.transparency-page input,.transparency-page select,.transparency-page textarea { font-size:16px; }
+.transparency-page .field>label { font-size:14px; }
+.transparency-page .section { box-shadow:0 4px 18px #12396705; }
+.transparency-upload { padding:24px; border:1px dashed #98b4d6; background:#f5f9ff; border-radius:12px; margin:20px 0; }
+.transparency-upload>label { display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; cursor:pointer; margin-bottom:18px; }
+.transparency-upload>label>span:last-child { font-size:14px; color:var(--muted); }
+.transparency-upload-symbol { width:44px; height:44px; display:grid; place-items:center; color:var(--blue); background:#e5effc; border-radius:12px; font-size:28px; }
+.transparency-upload input { width:100%; font-size:14px; background:white; }
+.transparency-upload .field-help { margin:12px 0 0; }
+.transparency-upload figure { margin-top:20px; }
+.transparency-upload figure[hidden] { display:none; }
+.transparency-upload figcaption { overflow-wrap:anywhere; margin-bottom:12px; }
+.transparency-editor-heading { border-top:1px solid var(--line); padding-top:28px; margin-top:28px; }
+.transparency-editor-heading h2 { margin:8px 0; }
+.transparency-editor-heading p { color:var(--muted); font-size:14px; }
+.transparency-card-photo { display:block; margin:-24px -24px 22px; overflow:hidden; border-radius:12px 12px 0 0; }
+.transparency-card-photo img { width:100%; height:210px; object-fit:cover; display:block; }
+.transparency-page .transparency-card { transition:box-shadow .18s ease,border-color .18s ease; }
+.transparency-page .transparency-card:hover { box-shadow:0 8px 24px #1239670c; border-color:#b9cee5; }
+.transparency-month input { padding:9px 12px; border:1px solid #bfcee0; border-radius:6px; background:#fff; }
+.transparency-editor .field { margin-bottom:22px; }
+.transparency-editor textarea { line-height:1.65; }
+.transparency-hero { display:grid; grid-template-columns:1fr 240px; gap:32px; padding:36px; margin-bottom:24px; border:1px solid #d6e3f3; border-radius:16px; background:var(--canvas); }
+.transparency-hero h1 { font-size:18px; letter-spacing:0; color:var(--blue); margin:8px 0 16px; }
+.transparency-tagline { font-size:clamp(28px,3vw,40px); font-weight:700; line-height:1.2; letter-spacing:-1px; color:var(--blue-dark); margin-bottom:16px; }
+.transparency-hero p:last-child { color:var(--muted); max-width:580px; margin-bottom:0; }
+.transparency-hero-aside { border-left:1px solid #d6e3f3; padding-left:28px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:12px; font-size:14px; }
+.transparency-seal { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#dcecdf; color:#215b38; font-size:24px; }
+.transparency-page .eyebrow,.transparency-page .field-help,.transparency-page .muted { font-size:14px; }
+.transparency-page .section { border-radius:12px; }
+.transparency-overview { margin-bottom:32px; }
+.transparency-month { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:14px; }
+.transparency-month input { width:auto; }
+.transparency-metrics { display:grid; grid-template-columns:repeat(4,1fr); padding:20px 0 24px; gap:20px; }
+.transparency-metrics>div { display:flex; flex-direction:column; padding-left:20px; border-left:3px solid #dde7f4; gap:4px; }
+.transparency-metrics strong { font-size:32px; line-height:1.1; color:var(--blue-dark); }
+.transparency-metrics span { font-size:14px; color:var(--muted); }
+.transparency-filters { display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; margin:20px 0; }
+.transparency-filters .field { margin:0; flex:1 1 180px; }
+.transparency-filters .field:first-child { flex-grow:2; }
+.transparency-filters>.text-link { padding:10px 0; font-size:14px; }
+.transparency-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.transparency-card { display:flex; flex-direction:column; padding:24px; border:1px solid var(--line); border-radius:12px; background:#fff; overflow-wrap:anywhere; }
+.transparency-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+.transparency-badge { display:inline-flex; border-radius:6px; padding:5px 10px; font-size:14px; font-weight:600; }
+.transparency-badge.is-completed { color:#1d633f; background:#e8f3ec; }
+.transparency-badge.is-progress { color:#795212; background:#fff3da; }
+.transparency-badge.is-decision { color:#4d5180; background:#eeedf9; }
+.transparency-card h3 { font-size:21px; line-height:1.3; margin-bottom:18px; }
+.transparency-card h3 a { color:var(--ink); }
+.transparency-card-copy { margin:0 0 24px; }
+.transparency-card-copy dt { font-size:14px; font-weight:650; color:var(--blue-dark); margin:0 0 5px; }
+.transparency-card-copy dd { margin:0 0 16px; }
+.transparency-card-copy dd:last-child { margin-bottom:0; }
+.transparency-card-foot { margin-top:auto; padding-top:16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:14px; }
+.transparency-card-foot>span { color:var(--muted); }
+.transparency-report-header { padding:24px 0; overflow-wrap:anywhere; }
+.transparency-report-header h1 { margin:18px 0 12px; font-size:32px; }
+.transparency-statement p { line-height:1.8; }
+.transparency-action { border-left:4px solid var(--blue); }
+.transparency-facts { margin:0; }
+.transparency-facts dt { font-size:14px; color:var(--muted); margin-top:16px; }
+.transparency-facts dt:first-child { margin-top:0; }
+.transparency-facts dd { margin:4px 0 0; overflow-wrap:anywhere; }
+.transparency-evidence { display:block; width:100%; max-height:520px; object-fit:contain; border-radius:8px; background:var(--canvas); }
+.transparency-figure { margin:0; }
+.transparency-figure figcaption { font-size:14px; color:var(--muted); padding-top:12px; }
+.transparency-preview { display:flex; align-items:center; justify-content:space-between; gap:20px; border-left:4px solid var(--amber); }
+.transparency-preview p { margin-bottom:0; }
+.transparency-publish { margin-top:24px; }
+.transparency-page .checkbox-field { align-items:flex-start; display:flex; gap:10px; margin:18px 0; }
+.transparency-page .checkbox-field input { flex:none; margin-top:5px; width:auto; }
+.transparency-page .detail-layout>*,.transparency-page .field { min-width:0; }
+.transparency-page .multiline { overflow-wrap:anywhere; }
+@media(max-width:1100px) { .transparency-hero { grid-template-columns:1fr; } .transparency-hero-aside { display:none; } .transparency-page .section-heading { flex-wrap:wrap; gap:16px; } }
+@media(max-width:700px) { .transparency-hero { padding:24px; } .transparency-grid { grid-template-columns:1fr; } .transparency-metrics { grid-template-columns:repeat(2,1fr); gap:24px 12px; } .transparency-card { padding:20px; } .transparency-preview { flex-direction:column; align-items:flex-start; } .transparency-report-header h1 { font-size:26px; } .transparency-month { align-items:flex-start; } .transparency-month label { width:100%; } .transparency-page .page-header { flex-wrap:wrap; gap:16px; } }
+.transparency-hero { background:var(--canvas); border:0; padding:30px 34px; }
+.transparency-hero .eyebrow,.transparency-hero h1,.transparency-hero .transparency-tagline,.transparency-hero-aside { color:#fff; }
+.transparency-hero h1 { font-size:16px; margin:6px 0 12px; font-weight:500; }
+.transparency-hero .eyebrow { color:#b9d9ff; }
+.transparency-hero p:last-child { color:#dceafa; }
+.transparency-hero-aside { border-color:#ffffff30; }
+.transparency-tagline { font-size:clamp(26px,2.7vw,36px); }
+.transparency-metrics>div { border:1px solid #e4eaf2; border-radius:10px; background:#f8faff; padding:16px; gap:8px; }
+.transparency-metrics>div:nth-child(2) { background:#fffaf0; }
+.transparency-metrics>div:nth-child(3) { background:#f2f9f4; }
+.transparency-metrics>div:nth-child(3) strong { color:#217148; }
+.transparency-metrics>div:nth-child(4) { background:#f6f5fa; }
+.transparency-updates .transparency-filters { padding:18px; background:white; border:1px solid var(--line); border-radius:12px; }
+.transparency-page details.transparency-method { color:var(--muted); font-size:14px; }
+.transparency-method summary { cursor:pointer; color:var(--blue); }
+.transparency-method p { margin-top:12px; }
+@media(max-width:700px) { .transparency-hero { padding:24px; } .transparency-card-photo { margin:-20px -20px 20px; } .transparency-upload { padding:16px; } }

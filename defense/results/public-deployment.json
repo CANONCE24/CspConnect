@@ -1,0 +1,119 @@
+{
+  "checkedAt": "2026-12-01T23:35:02.497Z",
+  "origin": "https://cspcfeedbacksuggest.me",
+  "scope": "Unauthenticated public GET requests; no deployed writes",
+  "http": [
+    {
+      "route": "/",
+      "status": 200,
+      "url": "https://cspcfeedbacksuggest.me/login",
+      "title": "Sign in | CSPConnect",
+      "headers": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'none';img-src 'self' blob:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self';upgrade-insecure-requests;connect-src 'self'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "url": "https://cspcfeedbacksuggest.me/login",
+      "title": "Sign in | CSPConnect",
+      "headers": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'none';img-src 'self' blob:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self';upgrade-insecure-requests;connect-src 'self'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "route": "/signup",
+      "status": 200,
+      "url": "https://cspcfeedbacksuggest.me/signup",
+      "title": "Create account | CSPConnect",
+      "headers": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'none';img-src 'self' blob:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self';upgrade-insecure-requests;connect-src 'self'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "route": "/healthz",
+      "status": 404,
+      "url": "https://cspcfeedbacksuggest.me/healthz",
+      "title": "Request could not be completed | CSPConnect",
+      "health": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"wi",
+      "headers": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'none';img-src 'self' blob:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self';upgrade-insecure-requests;connect-src 'self'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "route": "/admin",
+      "status": 200,
+      "url": "https://cspcfeedbacksuggest.me/login",
+      "title": "Sign in | CSPConnect",
+      "headers": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'none';img-src 'self' blob:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self';upgrade-insecure-requests;connect-src 'self'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "route": "/security",
+      "status": 200,
+      "url": "https://cspcfeedbacksuggest.me/login",
+      "title": "Sign in | CSPConnect",
+      "headers": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'none';img-src 'self' blob:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self';upgrade-insecure-requests;connect-src 'self'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "route": "/defense/index.html",
+      "status": 404,
+      "url": "https://cspcfeedbacksuggest.me/defense/index.html",
+      "title": "Request could not be completed | CSPConnect",
+      "headers": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'none';img-src 'self' blob:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self';upgrade-insecure-requests;connect-src 'self'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store"
+      }
+    }
+  ],
+  "dns": [
+    {
+      "address": "216.24.57.1",
+      "family": 4
+    }
+  ],
+  "tls": {
+    "authorized": true,
+    "protocol": "TLSv1.3",
+    "subject": "cspcfeedbacksuggest.me",
+    "issuer": "Google Trust Services",
+    "validFrom": "Nov 23 19:46:53 2026 GMT",
+    "validTo": "Feb 21 20:46:38 2027 GMT"
+  },
+  "browser": {
+    "status": 200,
+    "title": "Sign in | CSPConnect",
+    "screenshot": "screenshots/deployed-login.png",
+    "overflow": false
+  }
+}

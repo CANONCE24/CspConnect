@@ -18,13 +18,18 @@ function createApp(options = {}) {
   const supportStore = store.supportForConfig ? store.supportForConfig(config) : store;
   const sessionStore = options.sessionStore || new (require('./services/session-store').MySQLSessionStore)(require('./config/db').pool);
   const app = express();
-  // Render terminates HTTPS before forwarding requests to Express.
-  if (config.nodeEnv === 'production') app.set('trust proxy', 1);
+  app.get('/healthz', async (_req,res) => {
+    try { await (options.healthCheck || (() => require('./config/db').pool.query('SELECT 1')))(); res.set('Cache-Control','no-store').json({status:'ok'}); }
+    catch (_) { res.status(503).json({status:'unavailable'}); }
+  });
   app.disable('x-powered-by'); app.set('view engine','ejs'); app.set('views',path.resolve(__dirname,'../views'));
+  // Trust the first proxy (Render's reverse proxy) so secure cookies and req.ip work correctly.
+  if (config.nodeEnv === 'production') app.set('trust proxy', 1);
   app.locals.assetVersion = Date.now().toString(36);
   app.use(helmet({
     contentSecurityPolicy: { directives: {
-      defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'",'blob:'],
+      defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],
+      imgSrc:["'self'",'blob:','https://res.cloudinary.com','https://lh3.googleusercontent.com'],
       connectSrc:["'self'"],fontSrc:["'self'"],objectSrc:["'none'"],frameAncestors:["'none'"],
       formAction:["'self'"],baseUri:["'self'"],upgradeInsecureRequests: config.nodeEnv==='production' ? [] : null
     }},
@@ -32,8 +37,10 @@ function createApp(options = {}) {
     referrerPolicy: { policy: 'no-referrer' }
   }));
   const errorLimiter = (_req,res) => res.status(429).send('Too many requests. Please wait a moment and try again.');
-  app.use(rateLimit({windowMs:15*60*1000,limit:500,standardHeaders:'draft-8',legacyHeaders:false,handler:errorLimiter}));
   for (const directory of ['css','js','images']) app.use('/'+directory,express.static(path.resolve(__dirname,'../public',directory),{dotfiles:'deny',maxAge:config.nodeEnv==='development' ? 0 : 3600000}));
+  // Successful public asset reads do not consume the dynamic request budget.
+  // Unknown asset paths fall through to the limiter; authentication limits remain separate.
+  app.use(rateLimit({windowMs:15*60*1000,limit:500,standardHeaders:'draft-8',legacyHeaders:false,handler:errorLimiter}));
   app.use(express.urlencoded({extended:false,limit:'64kb'}));
   app.use(express.json({limit:'64kb'}));
   // Unsupported or empty request bodies must reach validation rather than crash a route.
@@ -71,6 +78,8 @@ function createApp(options = {}) {
   app.use(require('./routes/notifications').notificationRoutes(store));
   app.use(require('./routes/support').supportRoutes(supportStore));
   app.use(accountRoutes(store));
+  const transparencyStore = options.transparencyStore || require('./models/transparency').createTransparencyStore(require('./config/db').pool);
+  app.use(require('./routes/transparency').transparencyRoutes(transparencyStore, store));
   const emergencyStore = options.emergencyStore || require('./models/emergencies').createEmergencyStore(require('./config/db').pool, config);
   app.locals.config = config;
   app.locals.accountStore = store;
@@ -92,7 +101,7 @@ function createApp(options = {}) {
     let status=Number.isInteger(err.status) && err.status>=400 && err.status<=599 ? err.status : 500;
     let message=status===500?'The system could not complete your request. Please try again.':err.message;
     if(err.code?.startsWith('LIMIT_')) {status=422;message='The upload exceeds the allowed limit. Use one JPG, PNG, or WebP image up to 5 MB.';}
-    if(['ECONNREFUSED','ER_NO_SUCH_TABLE','ER_BAD_DB_ERROR','ETIMEDOUT'].includes(err.code)) {status=503;message='The local database is unavailable. Start MySQL in XAMPP and complete the database setup.';}
+    if(['ECONNREFUSED','ER_NO_SUCH_TABLE','ER_BAD_DB_ERROR','ETIMEDOUT'].includes(err.code)) {status=503;message=config.nodeEnv==='production'?'A service dependency is temporarily unavailable. Please try again later.':'The local database is unavailable. Start MySQL in XAMPP and complete the database setup.';}
     if(status===500) console.error('Request failed:',err.code||err.name);
     if(req.path.startsWith('/api/')) return res.status(status).json({error:message});
     res.status(status).render('error',{status,message,title:'Request could not be completed',active:'',user:req.user||null,csrfToken:req.session?.csrfToken||'',flash:null,types:TYPES,statuses:STATUSES,query:{},categories:[]});

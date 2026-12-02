@@ -6,7 +6,9 @@
   <meta name="csrf-token" content="<%= csrfToken %>">
   <title><%= title || 'Your campus, connected' %> | CSPConnect</title>
   <link rel="stylesheet" href="/css/app.css?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '1' %>">
+  <% if (active === 'transparency') { %><link rel="stylesheet" href="/css/transparency.css?v=<%= assetVersion %>"><script src="/js/transparency.js?v=<%= assetVersion %>" defer></script><% } %>
   <% if (active === 'emergency' || user?.role === 'security') { %><link rel="stylesheet" href="/css/emergency.css?v=<%= assetVersion %>"><% } %>
+  <link rel="stylesheet" href="/css/design-system.css?v=<%= assetVersion %>">
   <script src="/js/app.js?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '1' %>" defer></script>
   <% if (['student','admin'].includes(user?.role)) { %><script src="/js/notifications.js?v=<%= assetVersion %>" defer></script><% } %>
 </head>
@@ -17,7 +19,7 @@
   <%- include('sidebar') %>
   <div class="main-column">
     <header class="topbar">
-      <div class="topbar-left"><button class="menu-toggle button button-small button-secondary" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><span class="workspace-label">Your campus, connected.<span class="workspace-dot"></span>CSPConnect</span></div>
+      <div class="topbar-left"><button class="menu-toggle button button-small button-secondary" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><span class="workspace-label"><%= user.role === 'admin' ? 'Administration' : user.role === 'security' ? 'Campus security' : 'Student portal' %><span class="workspace-dot"></span>CSPConnect</span></div>
       <details class="account-menu" data-account-menu>
         <summary class="account" aria-label="My account"><span class="account-avatar"><%- include('avatar',{person:user}) %><% if (['student','admin'].includes(user.role)) { %><span class="account-notification-dot" data-notification-dot aria-hidden="true"<%= unreadNotificationCount ? '' : ' hidden' %>></span><% } %></span><span class="account-summary"><strong><%= user.name %></strong><span><%= user.role === 'admin' ? 'Administrator' : user.role === 'security' ? 'Campus security' : (user.affiliation || 'Affiliation not set') %></span></span><%- include('icon',{name:'chevron'}) %></summary>
         <div class="account-dropdown">

@@ -79,11 +79,18 @@ function pagesRoutes(store, config, professorLimiter, emailOutbox, supportStore=
     const n = feedbackId(req);
     const f = await store.detail(n, { userId: req.user.id, admin: req.user.role === 'admin' });
     const record = f || await store.attachmentForPublished(n);
-    const filename = record?.attachment_path;
-    if (!filename || !/^[a-f0-9-]+\.webp$/.test(filename)) throw httpError(404,'Attachment was not found.');
+    const attachmentPath = record?.attachment_path;
+    if (!attachmentPath) throw httpError(404,'Attachment was not found.');
+    // Cloudinary-hosted images: redirect to the secure URL
+    const attachmentUrl = record?.attachment_url;
+    if (attachmentUrl && /^https:\/\//.test(attachmentUrl)) {
+      return res.redirect(attachmentUrl);
+    }
+    // Legacy local file serving
+    if (!/^[a-f0-9-]+\.webp$/.test(attachmentPath)) throw httpError(404,'Attachment was not found.');
     res.set('Cache-Control','private, no-store');
     res.set('Content-Disposition','inline; filename="feedback-image.webp"');
-    await sendImage(res, filename);
+    await sendImage(res, attachmentPath);
   });
   router.get('/community', requireAuth, async (req,res) => {
     const sort = communitySort(req);

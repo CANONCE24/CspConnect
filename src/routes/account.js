@@ -2,7 +2,7 @@
 const express = require('express');
 const { requireAuth } = require('../middleware/auth');
 const { upload, saveImage, removeImage, sendImage } = require('../services/uploads');
-const { httpError } = require('../utils/validation');
+const { httpError, bounded } = require('../utils/validation');
 
 function accountRoutes(store) {
   const router = express.Router();
@@ -14,18 +14,24 @@ function accountRoutes(store) {
   router.post('/account/profile', requireAuth, upload, async (req, res, next) => {
     let image;
     try {
-      const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
-      if (!name || [...name].length > 200) {
-        return render(req, res.status(422), { values: { name }, flash: { type: 'error', message: 'Enter your full name using 1 to 200 characters.' } });
-      }
+      const name = bounded(req.body.name, 'Full name', 1, 200);
       let avatarUrl;
       if (req.file) {
         image = await saveImage(req.file, { avatar: true });
-        avatarUrl = '/avatars/' + image.attachmentPath;
+        // Cloudinary: store the full secure URL. Local: store the /avatars/ path.
+        avatarUrl = image.attachmentUrl || ('/avatars/' + image.attachmentPath);
       } else if (req.body.removePhoto === '1') avatarUrl = null;
       await store.updateProfile(req.user.id, { name, avatarUrl });
-      if (avatarUrl !== undefined && /^\/avatars\/[a-f0-9-]+\.webp$/.test(req.user.avatar_url || '')) {
-        await removeImage(req.user.avatar_url.slice('/avatars/'.length));
+      // Clean up the old avatar (works for both Cloudinary public IDs and local filenames)
+      if (avatarUrl !== undefined && req.user.avatar_url) {
+        const oldUrl = req.user.avatar_url;
+        if (/^\/avatars\/[a-f0-9-]+\.webp$/.test(oldUrl)) {
+          await removeImage(oldUrl.slice('/avatars/'.length));
+        } else if (oldUrl.startsWith('https://res.cloudinary.com/')) {
+          // Extract public_id from Cloudinary URL for cleanup
+          const match = oldUrl.match(/\/upload\/(?:v\d+\/)?(.+)\.\w+$/);
+          if (match) await removeImage(match[1]);
+        }
       }
       req.session.flash = { type: 'success', message: 'Your profile has been updated.' };
       res.redirect('/account');

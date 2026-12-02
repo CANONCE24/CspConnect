@@ -1,0 +1,6 @@
+
+added 168 packages in 7s
+Production dependency install and packaged Express/asset smoke passed. Database health was stubbed; hosted connectivity is a separate preflight.
+
+STDERR:
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead

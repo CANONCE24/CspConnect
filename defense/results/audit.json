@@ -1,0 +1,11 @@
+{
+  "task": "audit",
+  "command": "node C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js audit --omit=dev --json",
+  "started": "2026-12-02T00:18:02.881Z",
+  "finished": "2026-12-02T00:18:04.458Z",
+  "exitCode": 0,
+  "signal": null,
+  "counters": {},
+  "log": "audit.txt",
+  "scope": "Local verification"
+}

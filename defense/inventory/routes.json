@@ -1,0 +1,778 @@
+[
+  {
+    "method": "GET",
+    "path": "/healthz",
+    "file": "src/app.js",
+    "line": 21,
+    "kind": "HTML / action",
+    "signature": "app.get('/healthz', async (_req,res) => {"
+  },
+  {
+    "method": "USE",
+    "path": "/",
+    "file": "src/app.js",
+    "line": 40,
+    "kind": "Middleware mount",
+    "signature": "app.use('/'+directory,express.static(path.resolve(__dirname,'../public',directory),{dotfiles:'deny',maxAge:config.nodeEnv==='development' ? 0 : 3600000}));"
+  },
+  {
+    "method": "GET",
+    "path": "/contact-admin",
+    "file": "src/app.js",
+    "line": 60,
+    "kind": "HTML / action",
+    "signature": "app.get('/contact-admin',require('./routes/support').publicContactHelp);"
+  },
+  {
+    "method": "USE",
+    "path": "/auth",
+    "file": "src/app.js",
+    "line": 61,
+    "kind": "Middleware mount",
+    "signature": "app.use('/auth',rateLimit({windowMs:15*60*1000,limit:30,standardHeaders:'draft-8',legacyHeaders:false,handler:errorLimiter}));"
+  },
+  {
+    "method": "GET",
+    "path": "/account",
+    "file": "src/routes/account.js",
+    "line": 13,
+    "kind": "HTML / action",
+    "signature": "router.get('/account', requireAuth, (req, res) => render(req, res));"
+  },
+  {
+    "method": "POST",
+    "path": "/account/profile",
+    "file": "src/routes/account.js",
+    "line": 14,
+    "kind": "HTML / action",
+    "signature": "router.post('/account/profile', requireAuth, upload, async (req, res, next) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/avatars/:filename",
+    "file": "src/routes/account.js",
+    "line": 48,
+    "kind": "HTML / action",
+    "signature": "router.get('/avatars/:filename', requireAuth, async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/complete-profile",
+    "file": "src/routes/affiliation.js",
+    "line": 11,
+    "kind": "HTML / action",
+    "signature": "router.get('/complete-profile', requireAuth, async (req,res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/complete-profile",
+    "file": "src/routes/affiliation.js",
+    "line": 18,
+    "kind": "HTML / action",
+    "signature": "router.post('/complete-profile', requireAuth, async (req,res,next) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/login",
+    "file": "src/routes/auth.js",
+    "line": 43,
+    "kind": "HTML / action",
+    "signature": "router.get('/login',(req,res)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/signup",
+    "file": "src/routes/auth.js",
+    "line": 47,
+    "kind": "HTML / action",
+    "signature": "router.get('/signup',(req,res)=>{"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/signup",
+    "file": "src/routes/auth.js",
+    "line": 51,
+    "kind": "HTML / action",
+    "signature": "router.post('/auth/signup',attemptLimit,async(req,res,next)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/verify-email",
+    "file": "src/routes/auth.js",
+    "line": 72,
+    "kind": "HTML / action",
+    "signature": "router.get('/verify-email',(req,res)=>showCode(req,res));"
+  },
+  {
+    "method": "GET",
+    "path": "/request-verification",
+    "file": "src/routes/auth.js",
+    "line": 73,
+    "kind": "HTML / action",
+    "signature": "router.get('/request-verification',(_req,res)=>res.redirect('/verify-email'));"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/verify-email",
+    "file": "src/routes/auth.js",
+    "line": 74,
+    "kind": "HTML / action",
+    "signature": "router.post('/auth/verify-email',codeLimit,async(req,res,next)=>{"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/resend-verification",
+    "file": "src/routes/auth.js",
+    "line": 81,
+    "kind": "HTML / action",
+    "signature": "router.post('/auth/resend-verification',codeLimit,async(req,res)=>{"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "file": "src/routes/auth.js",
+    "line": 85,
+    "kind": "HTML / action",
+    "signature": "router.post('/auth/login',attemptLimit,async(req,res,next)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/google",
+    "file": "src/routes/auth.js",
+    "line": 105,
+    "kind": "HTML / action",
+    "signature": "router.get('/auth/google',(req,res,next)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/google/callback",
+    "file": "src/routes/auth.js",
+    "line": 109,
+    "kind": "HTML / action",
+    "signature": "router.get('/auth/google/callback',(req,res,next)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/google/link",
+    "file": "src/routes/auth.js",
+    "line": 126,
+    "kind": "HTML / action",
+    "signature": "router.get('/auth/google/link',(req,res)=>showLink(req,res));"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/google/link",
+    "file": "src/routes/auth.js",
+    "line": 127,
+    "kind": "HTML / action",
+    "signature": "router.post('/auth/google/link',attemptLimit,async(req,res,next)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/forgot-password",
+    "file": "src/routes/auth.js",
+    "line": 140,
+    "kind": "HTML / action",
+    "signature": "router.get('/forgot-password',(_req,res)=>res.render('auth/request-link',{title:'Reset your password',active:'',purpose:'reset',flash:null}));"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/forgot-password",
+    "file": "src/routes/auth.js",
+    "line": 141,
+    "kind": "HTML / action",
+    "signature": "router.post('/auth/forgot-password',resetLimit,async(req,res)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/reset-password",
+    "file": "src/routes/auth.js",
+    "line": 147,
+    "kind": "HTML / action",
+    "signature": "router.get('/reset-password',async(req,res)=>showReset(req,res,await security.inspect(req.query.token,'reset')?null:'This link is invalid or expired. Request another email.'));"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/reset-password",
+    "file": "src/routes/auth.js",
+    "line": 148,
+    "kind": "HTML / action",
+    "signature": "router.post('/auth/reset-password',resetLimit,async(req,res)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/account/password",
+    "file": "src/routes/auth.js",
+    "line": 153,
+    "kind": "HTML / action",
+    "signature": "router.get('/account/password',(req,res)=>{"
+  },
+  {
+    "method": "POST",
+    "path": "/account/password",
+    "file": "src/routes/auth.js",
+    "line": 158,
+    "kind": "HTML / action",
+    "signature": "router.post('/account/password',attemptLimit,async(req,res,next)=>{"
+  },
+  {
+    "method": "POST",
+    "path": "/logout",
+    "file": "src/routes/auth.js",
+    "line": 175,
+    "kind": "HTML / action",
+    "signature": "router.post('/logout',(req,res,next)=>req.logout(error=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/notifications",
+    "file": "src/routes/email-notifications.js",
+    "line": 8,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/notifications', requireAdmin, async (req, res) => res.render('admin/notifications', {"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/notifications/:id/retry",
+    "file": "src/routes/email-notifications.js",
+    "line": 12,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/notifications/:id/retry', requireAdmin, rateLimit({windowMs:10*60*1000,limit:15,keyGenerator:req=>String(req.user.id),standardHeaders:'draft-8',legacyHeaders:false}), async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/emergency",
+    "file": "src/routes/emergencies.js",
+    "line": 12,
+    "kind": "HTML / action",
+    "signature": "router.get('/emergency', requireStudent, (req, res) => renderForm(req, res));"
+  },
+  {
+    "method": "POST",
+    "path": "/emergency/reports",
+    "file": "src/routes/emergencies.js",
+    "line": 13,
+    "kind": "HTML / action",
+    "signature": "router.post('/emergency/reports', requireStudent, rateLimit({ windowMs: 10 * 60 * 1000, limit: 20,"
+  },
+  {
+    "method": "GET",
+    "path": "/emergency/reports/:id",
+    "file": "src/routes/emergencies.js",
+    "line": 24,
+    "kind": "HTML / action",
+    "signature": "router.get('/emergency/reports/:id', requireStudent, async (req, res) => res.render('emergency/detail', {"
+  },
+  {
+    "method": "GET",
+    "path": "/security",
+    "file": "src/routes/emergencies.js",
+    "line": 27,
+    "kind": "HTML / action",
+    "signature": "router.get('/security', requireSecurity, async (req, res) => res.render('emergency/security', {"
+  },
+  {
+    "method": "GET",
+    "path": "/security/reports/:id",
+    "file": "src/routes/emergencies.js",
+    "line": 30,
+    "kind": "HTML / action",
+    "signature": "router.get('/security/reports/:id', requireSecurity, async (req, res) => res.render('emergency/detail', {"
+  },
+  {
+    "method": "POST",
+    "path": "/security/reports/:id/status",
+    "file": "src/routes/emergencies.js",
+    "line": 33,
+    "kind": "HTML / action",
+    "signature": "router.post('/security/reports/:id/status', requireSecurity, async (req, res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/security/reports/:id/respond",
+    "file": "src/routes/emergencies.js",
+    "line": 39,
+    "kind": "HTML / action",
+    "signature": "router.post('/security/reports/:id/respond', requireSecurity, async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/api/emergencies",
+    "file": "src/routes/emergencies.js",
+    "line": 45,
+    "kind": "JSON API",
+    "signature": "router.get('/api/emergencies', requireAuth, async (req, res) => res.json(await store.list(req.user, { history: req.query.history === '1', page: req.query.page })));"
+  },
+  {
+    "method": "GET",
+    "path": "/api/emergencies/:id",
+    "file": "src/routes/emergencies.js",
+    "line": 46,
+    "kind": "JSON API",
+    "signature": "router.get('/api/emergencies/:id', requireAuth, async (req, res) => res.json({ report: await store.detail(req.user, req.params.id) }));"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/emergency-settings",
+    "file": "src/routes/emergencies.js",
+    "line": 47,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/emergency-settings', requireAdmin, async (_req, res) => res.render('emergency/settings', {"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/emergency-settings",
+    "file": "src/routes/emergencies.js",
+    "line": 50,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/emergency-settings', requireAdmin, async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/notifications",
+    "file": "src/routes/notifications.js",
+    "line": 10,
+    "kind": "HTML / action",
+    "signature": "router.get('/notifications', requireNotifications, async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/api/notifications/unread",
+    "file": "src/routes/notifications.js",
+    "line": 13,
+    "kind": "JSON API",
+    "signature": "router.get('/api/notifications/unread', requireNotifications, async (req, res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/notifications/read-all",
+    "file": "src/routes/notifications.js",
+    "line": 16,
+    "kind": "HTML / action",
+    "signature": "router.post('/notifications/read-all', requireNotifications, async (req, res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/notifications/:id/read",
+    "file": "src/routes/notifications.js",
+    "line": 20,
+    "kind": "HTML / action",
+    "signature": "router.post('/notifications/:id/read', requireNotifications, async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "file": "src/routes/pages.js",
+    "line": 33,
+    "kind": "HTML / action",
+    "signature": "router.get('/', (req, res) => res.redirect(req.user ? (req.user.role === 'admin' ? '/admin' : req.user.role === 'security' ? '/security' : '/dashboard') : '/login'));"
+  },
+  {
+    "method": "GET",
+    "path": "/dashboard",
+    "file": "src/routes/pages.js",
+    "line": 34,
+    "kind": "HTML / action",
+    "signature": "router.get('/dashboard', requireStudent, async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/feedback/new",
+    "file": "src/routes/pages.js",
+    "line": 41,
+    "kind": "HTML / action",
+    "signature": "router.get('/feedback/new', requireStudent, async (req,res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/feedback",
+    "file": "src/routes/pages.js",
+    "line": 44,
+    "kind": "HTML / action",
+    "signature": "router.post('/feedback', requireStudent, upload, async (req,res,next) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/feedback",
+    "file": "src/routes/pages.js",
+    "line": 71,
+    "kind": "HTML / action",
+    "signature": "router.get('/feedback', requireStudent, async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/feedback/:id",
+    "file": "src/routes/pages.js",
+    "line": 75,
+    "kind": "HTML / action",
+    "signature": "router.get('/feedback/:id', requireStudent, async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/attachments/:id",
+    "file": "src/routes/pages.js",
+    "line": 78,
+    "kind": "HTML / action",
+    "signature": "router.get('/attachments/:id', requireAuth, async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/community",
+    "file": "src/routes/pages.js",
+    "line": 95,
+    "kind": "HTML / action",
+    "signature": "router.get('/community', requireAuth, async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/community/:id",
+    "file": "src/routes/pages.js",
+    "line": 101,
+    "kind": "HTML / action",
+    "signature": "router.get('/community/:id', requireAuth, async (req,res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/community/:id/reaction",
+    "file": "src/routes/pages.js",
+    "line": 109,
+    "kind": "HTML / action",
+    "signature": "router.post('/community/:id/reaction', requireStudent, async (req,res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/community/:id/comments",
+    "file": "src/routes/pages.js",
+    "line": 117,
+    "kind": "HTML / action",
+    "signature": "router.post('/community/:id/comments', requireStudent, commentLimit, async (req,res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/community/:id/comments/:commentId/edit",
+    "file": "src/routes/pages.js",
+    "line": 121,
+    "kind": "HTML / action",
+    "signature": "router.post('/community/:id/comments/:commentId/edit',requireStudent,commentLimit,async(req,res)=>{"
+  },
+  {
+    "method": "POST",
+    "path": "/community/:id/comments/:commentId/report",
+    "file": "src/routes/pages.js",
+    "line": 125,
+    "kind": "HTML / action",
+    "signature": "router.post('/community/:id/comments/:commentId/report',requireStudent,reportLimit,async(req,res)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/aizen",
+    "file": "src/routes/pages.js",
+    "line": 129,
+    "kind": "HTML / action",
+    "signature": "router.get('/aizen', requireStudent, (_req,res) => res.redirect('/professor'));"
+  },
+  {
+    "method": "GET",
+    "path": "/professor",
+    "file": "src/routes/pages.js",
+    "line": 130,
+    "kind": "HTML / action",
+    "signature": "router.get('/professor', requireStudent, (req,res) => res.render('student/professor', {"
+  },
+  {
+    "method": "POST",
+    "path": "/api/professor",
+    "file": "src/routes/pages.js",
+    "line": 132,
+    "kind": "JSON API",
+    "signature": "router.post(['/api/professor','/api/aizen'], requireStudent, professorLimiter, async (req,res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/api/aizen",
+    "file": "src/routes/pages.js",
+    "line": 132,
+    "kind": "JSON API",
+    "signature": "router.post(['/api/professor','/api/aizen'], requireStudent, professorLimiter, async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/admin",
+    "file": "src/routes/pages.js",
+    "line": 136,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin', requireAdmin, async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/feedback",
+    "file": "src/routes/pages.js",
+    "line": 145,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/feedback',requireAdmin,async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/feedback/:id",
+    "file": "src/routes/pages.js",
+    "line": 162,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/feedback/:id',requireAdmin,async (req,res) => showFeedbackUpdate(res,await privateDetail(req)));"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/feedback/:id/status",
+    "file": "src/routes/pages.js",
+    "line": 181,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/feedback/:id/status',requireAdmin,approveFeedbackUpdate);"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/feedback/:id/response",
+    "file": "src/routes/pages.js",
+    "line": 183,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/feedback/:id/response',requireAdmin,async (req,res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/feedback/:id/publish",
+    "file": "src/routes/pages.js",
+    "line": 188,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/feedback/:id/publish',requireAdmin,async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/comments",
+    "file": "src/routes/pages.js",
+    "line": 196,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/comments',requireAdmin,async (req,res) => res.render('admin/comments',{"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/comments/:id/moderate",
+    "file": "src/routes/pages.js",
+    "line": 199,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/comments/:id/moderate',requireAdmin,async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/categories",
+    "file": "src/routes/pages.js",
+    "line": 208,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/categories',requireAdmin,async (req,res) => res.render('admin/categories',{"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/categories",
+    "file": "src/routes/pages.js",
+    "line": 210,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/categories',requireAdmin,async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/analytics",
+    "file": "src/routes/pages.js",
+    "line": 217,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/analytics',requireAdmin,async (req,res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/contact",
+    "file": "src/routes/support.js",
+    "line": 23,
+    "kind": "HTML / action",
+    "signature": "router.get('/contact',requireStudent,async(req,res)=>{"
+  },
+  {
+    "method": "POST",
+    "path": "/contact",
+    "file": "src/routes/support.js",
+    "line": 29,
+    "kind": "HTML / action",
+    "signature": "router.post('/contact',requireStudent,submissions,async(req,res,next)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/contact/:id",
+    "file": "src/routes/support.js",
+    "line": 40,
+    "kind": "HTML / action",
+    "signature": "router.get('/contact/:id',requireStudent,(req,res)=>showConversation(req,res));"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/contact",
+    "file": "src/routes/support.js",
+    "line": 41,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/contact',requireAdmin,async(req,res)=>{"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/contact/:id",
+    "file": "src/routes/support.js",
+    "line": 46,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/contact/:id',requireAdmin,(req,res)=>showConversation(req,res,true));"
+  },
+  {
+    "method": "POST",
+    "path": "/contact/:id/reply",
+    "file": "src/routes/support.js",
+    "line": 53,
+    "kind": "HTML / action",
+    "signature": "router.post('/contact/:id/reply',requireStudent,replies,reply());"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/contact/:id/reply",
+    "file": "src/routes/support.js",
+    "line": 54,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/contact/:id/reply',requireAdmin,replies,reply(true));"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/contact/:id/status",
+    "file": "src/routes/support.js",
+    "line": 55,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/contact/:id/status',requireAdmin,replies,async(req,res,next)=>{"
+  },
+  {
+    "method": "USE",
+    "path": "/transparency",
+    "file": "src/routes/transparency.js",
+    "line": 11,
+    "kind": "Middleware mount",
+    "signature": "router.use(['/transparency', '/admin/transparency'], requireAuth);"
+  },
+  {
+    "method": "USE",
+    "path": "/admin/transparency",
+    "file": "src/routes/transparency.js",
+    "line": 11,
+    "kind": "Middleware mount",
+    "signature": "router.use(['/transparency', '/admin/transparency'], requireAuth);"
+  },
+  {
+    "method": "USE",
+    "path": "/admin/transparency",
+    "file": "src/routes/transparency.js",
+    "line": 12,
+    "kind": "Middleware mount",
+    "signature": "router.use('/admin/transparency', requireAdmin);"
+  },
+  {
+    "method": "USE",
+    "path": "/transparency",
+    "file": "src/routes/transparency.js",
+    "line": 13,
+    "kind": "Middleware mount",
+    "signature": "router.use(['/transparency', '/admin/transparency'], (_req, res, next) => { res.locals.active = 'transparency'; res.locals.progressOptions = PROGRESS; next(); });"
+  },
+  {
+    "method": "USE",
+    "path": "/admin/transparency",
+    "file": "src/routes/transparency.js",
+    "line": 13,
+    "kind": "Middleware mount",
+    "signature": "router.use(['/transparency', '/admin/transparency'], (_req, res, next) => { res.locals.active = 'transparency'; res.locals.progressOptions = PROGRESS; next(); });"
+  },
+  {
+    "method": "GET",
+    "path": "/transparency",
+    "file": "src/routes/transparency.js",
+    "line": 17,
+    "kind": "HTML / action",
+    "signature": "router.get('/transparency', async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/transparency/:id/evidence",
+    "file": "src/routes/transparency.js",
+    "line": 23,
+    "kind": "HTML / action",
+    "signature": "router.get('/transparency/:id/evidence', async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/transparency/:id",
+    "file": "src/routes/transparency.js",
+    "line": 28,
+    "kind": "HTML / action",
+    "signature": "router.get('/transparency/:id', async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/transparency",
+    "file": "src/routes/transparency.js",
+    "line": 31,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/transparency', async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/transparency/new",
+    "file": "src/routes/transparency.js",
+    "line": 40,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/transparency/new', async (req, res) => {"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/transparency/:id/edit",
+    "file": "src/routes/transparency.js",
+    "line": 52,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/transparency/:id/edit', async (req, res) => editor(res, await store.detail(reportId(req), true)));"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/transparency",
+    "file": "src/routes/transparency.js",
+    "line": 67,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/transparency', evidenceUpload, save);"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/transparency/:id/save",
+    "file": "src/routes/transparency.js",
+    "line": 68,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/transparency/:id/save', evidenceUpload, save);"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/transparency/:id/preview",
+    "file": "src/routes/transparency.js",
+    "line": 69,
+    "kind": "HTML / action",
+    "signature": "router.get('/admin/transparency/:id/preview', async (req, res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/transparency/:id/publish",
+    "file": "src/routes/transparency.js",
+    "line": 72,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/transparency/:id/publish', async (req, res) => {"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/transparency/:id/unpublish",
+    "file": "src/routes/transparency.js",
+    "line": 80,
+    "kind": "HTML / action",
+    "signature": "router.post('/admin/transparency/:id/unpublish', async (req, res) => {"
+  }
+]

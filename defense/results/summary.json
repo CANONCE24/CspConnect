@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-02T00:23:16.605Z",
+  "timezone": "Asia/Manila",
+  "caseCounts": {
+    "total": 43,
+    "executed": 37,
+    "passed": 36,
+    "failed": 1,
+    "unexecuted": 6
+  },
+  "runs": {
+    "syntax": {
+      "task": "syntax",
+      "command": "node scripts/check.js",
+      "started": "2026-12-02T00:14:31.467Z",
+      "finished": "2026-12-02T00:14:37.884Z",
+      "exitCode": 0,
+      "signal": null,
+      "counters": {},
+      "log": "syntax.txt",
+      "scope": "Local verification"
+    },
+    "unit": {
+      "task": "unit",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=src/** tests/account.test.js tests/affiliation-database.test.js tests/affiliation.test.js tests/auth.test.js tests/comment-filter.test.js tests/comment-moderation-database.test.js tests/database.test.js tests/defense-regressions.test.js tests/deployment.test.js tests/email-database.test.js tests/email.test.js tests/emergency-database.test.js tests/emergency.test.js tests/hosted-setup.test.js tests/http.test.js tests/login-database.test.js tests/login.test.js tests/response-templates.test.js tests/support-database.test.js tests/transparency-database.test.js tests/transparency.test.js",
+      "started": "2026-12-02T00:14:37.886Z",
+      "finished": "2026-12-02T00:14:52.058Z",
+      "exitCode": 0,
+      "signal": null,
+      "counters": {
+        "tests": 67,
+        "suites": 0,
+        "pass": 59,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 8,
+        "todo": 0
+      },
+      "log": "unit.txt",
+      "scope": "Local verification"
+    },
+    "integration": {
+      "task": "integration",
+      "command": "node --test --test-concurrency=1 tests/account.test.js tests/affiliation-database.test.js tests/affiliation.test.js tests/auth.test.js tests/comment-filter.test.js tests/comment-moderation-database.test.js tests/database.test.js tests/defense-regressions.test.js tests/deployment.test.js tests/email-database.test.js tests/email.test.js tests/emergency-database.test.js tests/emergency.test.js tests/hosted-setup.test.js tests/http.test.js tests/login-database.test.js tests/login.test.js tests/response-templates.test.js tests/support-database.test.js tests/transparency-database.test.js tests/transparency.test.js",
+      "started": "2026-12-02T00:14:52.060Z",
+      "finished": "2026-12-02T00:16:40.987Z",
+      "exitCode": 0,
+      "signal": null,
+      "counters": {
+        "tests": 152,
+        "suites": 0,
+        "pass": 152,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "integration.txt",
+      "scope": "Disposable local databases; application records not modified"
+    },
+    "browser": {
+      "task": "browser",
+      "command": "node scripts/browser-qa.js",
+      "started": "2026-12-02T00:16:40.988Z",
+      "finished": "2026-12-02T00:17:15.914Z",
+      "exitCode": 0,
+      "signal": null,
+      "counters": {},
+      "log": "browser.txt",
+      "scope": "Local verification"
+    },
+    "workflow": {
+      "task": "workflow",
+      "command": "node scripts/workflow-qa.js",
+      "started": "2026-12-02T00:17:15.916Z",
+      "finished": "2026-12-02T00:17:54.424Z",
+      "exitCode": 0,
+      "signal": null,
+      "counters": {},
+      "log": "workflow.txt",
+      "scope": "Local verification"
+    },
+    "build": {
+      "task": "build",
+      "command": "node scripts/defense-build.js",
+      "started": "2026-12-02T00:17:54.426Z",
+      "finished": "2026-12-02T00:18:02.879Z",
+      "exitCode": 0,
+      "signal": null,
+      "counters": {},
+      "log": "build.txt",
+      "scope": "Local verification"
+    },
+    "audit": {
+      "task": "audit",
+      "command": "node C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js audit --omit=dev --json",
+      "started": "2026-12-02T00:18:02.881Z",
+      "finished": "2026-12-02T00:18:04.458Z",
+      "exitCode": 0,
+      "signal": null,
+      "counters": {},
+      "log": "audit.txt",
+      "scope": "Local verification"
+    },
+    "deployment": {
+      "task": "deployment",
+      "command": "node scripts/check-deployment.js --env=.env.deploy",
+      "started": "2026-12-02T00:18:04.460Z",
+      "finished": "2026-12-02T00:18:11.207Z",
+      "exitCode": 0,
+      "signal": null,
+      "counters": {},
+      "log": "deployment.txt",
+      "scope": "Read-only configured production database preflight"
+    }
+  },
+  "warning": "Integration includes default tests; do not add overlapping totals. Manual-human execution is not claimed."
+}

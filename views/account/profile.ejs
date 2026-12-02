@@ -1,8 +1,8 @@
 <%- include('../partials/head') %>
-<header class="page-header"><div><span class="eyebrow">YOUR SPACE ON CSPCONNECT</span><h1>My account</h1><p>A familiar face. A voice that's yours. Keep your profile up to date.</p></div></header>
+<header class="page-header"><div><span class="eyebrow">ACCOUNT SETTINGS</span><h1>My account</h1><p>Manage your profile, photo, and sign-in security.</p></div></header>
 <div class="profile-layout">
   <aside class="profile-overview">
-    <div class="profile-cover"><span></span><span></span><span></span></div>
+
     <div class="profile-identity">
       <%- include('../partials/avatar', {person: user, size: 'avatar-large'}) %>
       <h2><%= user.name %></h2><p class="profile-email"><%= user.email %></p>
@@ -13,12 +13,12 @@
   </aside>
   <div class="profile-main">
     <section class="section profile-settings" aria-labelledby="profile-heading">
-      <div class="profile-section-heading"><span class="profile-section-icon"><%- include('../partials/icon',{name:'student'}) %></span><div><h2 id="profile-heading">Personal information</h2><p>A few details to help your campus recognize you.</p></div></div>
+      <div class="profile-section-heading"><span class="profile-section-icon"><%- include('../partials/icon',{name:'student'}) %></span><div><h2 id="profile-heading">Personal information</h2><p>Update how your name and photo appear in the community.</p></div></div>
       <form method="post" action="/account/profile?_csrf=<%= encodeURIComponent(csrfToken) %>" enctype="multipart/form-data" data-profile-form>
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <div class="photo-editor">
           <div class="photo-preview" data-photo-preview><%- include('../partials/avatar',{person:user,size:'avatar-large'}) %></div>
-          <div class="photo-editor-copy"><label class="field-label" for="profile-photo">Profile photo</label><p>Put a face to your ideas.</p><label class="button button-secondary button-small photo-picker" for="profile-photo"><%- include('../partials/icon',{name:'camera'}) %>Choose photo<input class="sr-only" id="profile-photo" name="attachment" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help photo-status"></label><span id="photo-status" class="photo-status" role="status"></span><p id="photo-help" class="field-help">JPG, PNG, or WebP. Up to 5 MB.</p>
+          <div class="photo-editor-copy"><label class="field-label" for="profile-photo">Profile photo</label><p>Choose a photo for your account.</p><label class="button button-secondary button-small photo-picker" for="profile-photo"><%- include('../partials/icon',{name:'camera'}) %>Choose photo<input class="sr-only" id="profile-photo" name="attachment" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help photo-status"></label><span id="photo-status" class="photo-status" role="status"></span><p id="photo-help" class="field-help">JPG, PNG, or WebP. Up to 5 MB.</p>
           <% if (/^\/avatars\//.test(user.avatar_url || '')) { %><label class="remove-photo-label"><input type="checkbox" name="removePhoto" value="1" data-remove-photo>Remove current photo</label><% } %></div>
         </div>
         <div class="field"><label for="profile-name">Full name</label><input id="profile-name" name="name" type="text" maxlength="200" autocomplete="name" required value="<%= values.name %>"><p class="field-help">This name appears on your community comments and non-anonymous posts.</p></div>
