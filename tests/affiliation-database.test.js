@@ -131,14 +131,14 @@ test('affiliation authentication, preservation and authorization with real MySQL
       await browser.post('/complete-profile').send({_csrf:csrf(page),affiliation:'Faculty'}).expect(403);
       const saved = await store.getUser(user.id); assert.equal(saved.email_verified_at,null); assert.equal(saved.affiliation,null);
     });
-    await t.test('existing administrators keep permissions and credentials; affiliation never promotes a new Google account',async()=>{
+    await t.test('existing administrators keep credentials and allowlisted Google accounts receive admin access',async()=>{
       const browser = request.agent(app), before = await store.passwordAccountByEmail(adminEmail);
       await login(browser,adminEmail,'/complete-profile'); await choose(browser,'Staff','/admin');
       await browser.get('/admin').expect(200);
       const saved = await store.passwordAccountByEmail(adminEmail);
       assert.equal(saved.id,before.id); assert.equal(saved.password_hash,before.password_hash); assert.equal(saved.role,'admin');
       const fresh = await store.upsertGoogleUser({id:'allowlisted-but-unprovisioned',displayName:'New User',emails:[{value:'new.admin@cspc.edu.ph',verified:true}]},['new.admin@cspc.edu.ph']);
-      assert.equal(fresh.role,'student');
+      assert.equal(fresh.role,'admin');
     });
     await t.test('existing verified external accounts become Visitors without changing their password or account',async()=>{
       const [insert] = await pool.execute("INSERT INTO users(name,email,password_hash,email_verified_at,password_verified_at) VALUES ('Existing visitor','existing@outlook.com',?,NOW(3),NOW(3))",[hash]);

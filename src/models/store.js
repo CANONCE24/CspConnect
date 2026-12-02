@@ -79,7 +79,8 @@ async function upsertGoogleUser(profile, adminEmails = [], securityEmails = []) 
   const avatar = profile.photos?.[0]?.value || profile.avatar_url || null;
   const avatarUrl = typeof avatar === 'string' && /^https:\/\//i.test(avatar) ? avatar.slice(0, 2048) : null;
   const allowlist = Array.isArray(adminEmails) ? adminEmails : String(adminEmails).split(',');
-  let role = 'student';
+  // Google identity and verified email are checked by Passport before this call.
+  let role = allowlist.some(item => String(item).trim().toLowerCase() === email) ? 'admin' : 'student';
   return transaction(async connection => {
     const [byGoogleId] = await connection.execute('SELECT id, google_id, role, email, email_verified_at FROM users WHERE google_id = ? FOR UPDATE', [googleId]);
     const [byEmail] = byGoogleId.length ? [byGoogleId] : await connection.execute('SELECT id, google_id, role, email_verified_at FROM users WHERE email = ? FOR UPDATE', [email]);
@@ -89,7 +90,6 @@ async function upsertGoogleUser(profile, adminEmails = [], securityEmails = []) 
     }
     let id;
     if (byEmail.length) {
-      if (byEmail[0].role === 'admin' && allowlist.some(item => String(item).trim().toLowerCase() === email)) role = 'admin';
       if (role !== 'admin' && byEmail[0].role === 'security' && securityEmails.includes(email)) role = 'security';
       id = byEmail[0].id;
       if (byEmail[0].email?.toLowerCase() !== email) {
@@ -129,7 +129,7 @@ async function linkGoogleAccount({accountId,googleId,email,expectedPasswordHash,
     if(account.google_id && account.google_id!==googleId)fail('This account is already linked to another Google identity.',409);
     const [other]=await connection.execute('SELECT id FROM users WHERE google_id=? AND id<>? FOR UPDATE',[googleId,accountId]);
     if(other.length)fail('This Google identity already belongs to another account.',409);
-    const role=account.role==='admin'&&adminEmails.includes(email)?'admin':account.role==='security'&&securityEmails.includes(email)?'security':'student';
+    const role=adminEmails.includes(email)?'admin':account.role==='security'&&securityEmails.includes(email)?'security':'student';
     await connection.execute('UPDATE users SET google_id=?,role=?,email_verified_at=CURRENT_TIMESTAMP(3),password_verified_at=CURRENT_TIMESTAMP(3),session_version=session_version+1 WHERE id=?',[googleId,role,accountId]);
     await connection.execute('UPDATE account_action_tokens SET used_at=CURRENT_TIMESTAMP(3) WHERE user_id=? AND used_at IS NULL',[accountId]);
     await connection.execute('UPDATE email_verifications SET consumed_at=CURRENT_TIMESTAMP(3) WHERE email=? AND consumed_at IS NULL',[email]);

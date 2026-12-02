@@ -16,6 +16,8 @@ The application includes a Render blueprint (`render.yaml`), a read-only preflig
 
 Do not upload `.env`, `.env.deploy`, `.local`, database backups, or test fixtures as public assets. No credentials are included in the deployment blueprint. Publishing the code does not copy local feedback data to the hosted database.
 
+Verified Google sign-in grants administrator access to addresses in `ADMIN_EMAILS`, including new accounts. Existing password accounts still require the account-linking proof before Google can sign in. Set this variable in Render; local `.env.deploy` changes are not automatically applied there. Security accounts require both `SECURITY_EMAILS` and provisioning with `npm run security:provision` after the account is created and verified.
+
 ## Preparation record — December 2, 2026
 
 - The existing private deployment environment passed configuration and required-table checks against its hosted database with certificate verification enabled.
