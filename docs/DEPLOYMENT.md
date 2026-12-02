@@ -4,6 +4,8 @@ The application includes a Render blueprint (`render.yaml`), a read-only preflig
 
 ## Release steps
 
+Database pools default to two connections per process (`DB_CONNECTION_LIMIT=2`), queuing concurrent dashboard queries. Keep the combined connections from all instances, overlapping deployments, workers, and database tools below the provider's per-user quota. `ER_USER_LIMIT_REACHED` can indicate an account resource quota; check the provider's full error for the exact limit if it persists after reducing connections.
+
 1. Use Node.js 22 and a hosted MySQL/MariaDB database with verified TLS. Set `DB_SSL_CA` to the provider's PEM certificate if its certificate chain is not in the system trust store; escaped newlines are accepted. Never disable certificate verification.
 2. Configure the hosting dashboard with `NODE_ENV=production`, `HOST=0.0.0.0`, `APP_URL` (the actual HTTPS origin), a random `SESSION_SECRET` of at least 32 characters, `ADMIN_EMAILS`, and `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`. The `DATABASE_*` aliases also work and take precedence. The hosting service supplies `PORT`.
 3. Set `UPLOAD_STORAGE=cloudinary` and all three `CLOUDINARY_*` credentials. New feedback images and avatars use authenticated Cloudinary assets and server-side access checks. Transparency evidence is stored in MySQL, so it survives server replacement without a persistent web-server disk. Include that data in database backups. Copy any retained local feedback/avatar uploads into durable protected storage before moving an existing installation.
