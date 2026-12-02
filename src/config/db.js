@@ -14,7 +14,7 @@ const poolConfig = {
   database: process.env.DATABASE_NAME || process.env.DB_NAME || 'cspc_feedback_db',
   waitForConnections: true,
   // Queue dashboard queries instead of exhausting small hosted database quotas.
-  connectionLimit, maxIdle: connectionLimit, idleTimeout: 30000,
+  connectionLimit, maxIdle: Math.max(0, connectionLimit - 1), idleTimeout: 30000,
   queueLimit: 50, charset: 'utf8mb4', timezone: 'Z',
   multipleStatements: false, supportBigNumbers: true, bigNumberStrings: false
 };
